@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Upwork Weekly Report</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F3EFF7;--surface:#FFFFFF;--surface2:#F9F6FC;
+  --border:#DDD0E8;--border2:#C9B8DC;
+  --text:#2A1040;--muted:#7A6690;
+  --accent:#3D1152;--accent-light:#EDE4F5;
+  --mb:#6B2FA0;--mb-light:#F0E8F8;
+  --ol:#8E44AD;--ol-light:#F5EEF8;
+  --gm:#9B59B6;--gm-light:#F8F0FC;
+  --green:#1A7A4A;--green-light:#EDFAF3;
+  --red:#C0392B;--red-light:#FEF0EE;
+  --amber:#B45309;--amber-light:#FFFBEB;
+  --mono:'DM Mono',monospace;--sans:'Montserrat',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:var(--sans);background:var(--bg);color:var(--text);min-height:100vh;padding:2rem 1rem;}
+.page{max-width:980px;margin:0 auto;}
+
+header{display:flex;align-items:center;justify-content:space-between;margin-bottom:2rem;
+  background:var(--accent);border-radius:14px;padding:1.1rem 1.5rem;box-shadow:0 4px 24px rgba(61,17,82,0.18);}
+.header-left{display:flex;align-items:center;gap:12px;}
+.monachi-logo{width:40px;height:40px;border-radius:8px;object-fit:cover;flex-shrink:0;}
+.header-div{width:1px;height:28px;background:rgba(255,255,255,0.25);margin:0 2px;}
+.upwork-logo{width:28px;height:28px;flex-shrink:0;}
+header h1{font-family:var(--mono);font-size:1rem;font-weight:500;letter-spacing:-0.02em;color:#fff;}
+header span{font-size:0.72rem;color:rgba(255,255,255,0.6);font-family:var(--mono);}
+
+.card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1.4rem;margin-bottom:1rem;box-shadow:0 2px 8px rgba(61,17,82,0.06);}
+.card-title{font-size:0.8rem;font-family:var(--sans);font-weight:600;letter-spacing:0.04em;text-transform:uppercase;color:var(--accent);margin-bottom:1.1rem;}
+
+.sub{background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:1rem 1.1rem;margin-bottom:0.75rem;}
+.sub:last-child{margin-bottom:0;}
+.sub-title{font-size:0.7rem;font-family:var(--sans);font-weight:600;letter-spacing:0.06em;text-transform:uppercase;margin-bottom:0.9rem;display:flex;align-items:center;gap:8px;}
+.sub-title::after{content:'';flex:1;height:1px;background:var(--border2);}
+.mb-t{color:var(--mb);} .ol-t{color:var(--ol);} .gm-t{color:var(--gm);}
+
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;}
+.g4{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:10px;}
+
+.field{display:flex;flex-direction:column;gap:5px;}
+.field label{font-size:0.68rem;font-family:var(--sans);font-weight:500;color:var(--muted);}
+.field input,.field select,.field textarea{
+  font-family:var(--mono);font-size:0.86rem;padding:7px 9px;
+  border:1px solid var(--border);border-radius:6px;background:var(--surface);
+  color:var(--text);outline:none;transition:border-color 0.15s;width:100%;
+}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--mb);box-shadow:0 0 0 2px rgba(107,47,160,0.08);}
+.field input::placeholder,.field textarea::placeholder{color:#C5C0BA;}
+.field input[readonly]{background:var(--bg);opacity:0.65;cursor:default;}
+.field textarea{resize:none;min-height:70px;overflow:hidden;font-family:var(--sans);font-size:0.83rem;line-height:1.55;}
+.field select{
+  appearance:none;-webkit-appearance:none;cursor:pointer;padding-right:26px;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%237A7570' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 9px center;background-color:var(--surface);
+}
+
+.sep{height:1px;background:var(--border);margin:0.9rem 0;}
+.mb8{margin-bottom:8px;}
+
+.dlabel{font-size:0.7rem;font-family:var(--sans);font-weight:600;color:var(--mb);
+  letter-spacing:0.05em;text-transform:uppercase;
+  display:flex;align-items:center;gap:8px;margin:1.1rem 0 0.8rem;}
+.dlabel::after{content:'';flex:1;height:1px;background:var(--border2);}
+
+.mg{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:7px;}
+.metric{background:var(--accent-light);border-radius:7px;padding:0.65rem 0.9rem;border:1px solid var(--border);}
+.metric-label{font-size:0.62rem;font-family:var(--sans);font-weight:500;color:var(--muted);letter-spacing:0.03em;margin-bottom:5px;text-transform:uppercase;}
+.metric-value{font-family:var(--mono);font-size:1.05rem;font-weight:500;color:var(--text);}
+.metric-badge{display:inline-block;font-size:0.78rem;font-family:var(--mono);padding:1px 6px;border-radius:4px;margin-top:3px;}
+.ok{background:var(--green-light);color:var(--green);}
+.warn{background:var(--amber-light);color:var(--amber);}
+.bad{background:var(--red-light);color:var(--red);}
+
+.total-row{background:var(--accent);border-radius:7px;padding:0.65rem 0.9rem;}
+.total-row .metric-label{color:rgba(255,255,255,0.6);}
+.total-row .metric-value{color:#fff;}
+.profit-row{background:var(--green);border-radius:7px;padding:0.65rem 0.9rem;}
+.profit-row .metric-label{color:rgba(255,255,255,0.7);}
+.profit-row .metric-value{color:#fff;}
+
+/* cost rows */
+.crow{display:flex;align-items:center;gap:14px;margin-bottom:9px;}
+.crow:last-child{margin-bottom:0;}
+.clabel{font-size:0.7rem;font-family:var(--sans);font-weight:500;color:var(--text);min-width:185px;}
+.cfields{display:grid;grid-template-columns:1fr 1fr;gap:9px;flex:1;}
+
+/* OL conv columns */
+.conv-cols{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:10px;margin-top:0.5rem;}
+.conv-col-title{font-size:0.65rem;font-family:var(--sans);font-weight:600;color:var(--ol);text-transform:uppercase;letter-spacing:0.04em;margin-bottom:6px;}
+
+.actions{display:flex;gap:10px;margin-top:1rem;flex-wrap:wrap;align-items:center;}
+button{font-family:var(--sans);font-weight:500;font-size:0.76rem;padding:8px 16px;
+  border-radius:6px;cursor:pointer;transition:all 0.15s;border:1px solid var(--border);background:var(--surface);color:var(--text);}
+button:hover{background:var(--bg);border-color:var(--text);}
+button.primary{background:var(--accent);color:#fff;border-color:var(--accent);}
+button.primary:hover{opacity:0.85;}
+.hidden{display:none;}
+
+@media(max-width:640px){.g3,.g4{grid-template-columns:1fr 1fr;}.crow{flex-direction:column;align-items:flex-start;}.clabel{min-width:unset;}.conv-cols{grid-template-columns:1fr 1fr;}}
+
+@media print{
+  @page{margin:10mm;size:A4;}
+  html,body{background:white!important;padding:0!important;margin:0!important;}
+  .no-print{display:none!important;height:0!important;overflow:hidden!important;}
+  .page{max-width:100%;padding:0;}
+  header{border-radius:0!important;margin-bottom:0.8rem;padding:0.6rem 1rem;}
+  .card{border:1px solid #ddd!important;box-shadow:none!important;margin-bottom:0;padding:1rem;}
+  .sub{background:#fafafa!important;border:1px solid #eee!important;}
+  #results-card{display:block!important;}
+  .print-page{page-break-after:always;}
+  .print-page:last-of-type{page-break-after:avoid;}
+  .metric{background:#EDE4F5!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  .total-row{background:#3D1152!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  .profit-row{background:#1A7A4A!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  .metric-badge.ok{background:#EDFAF3!important;color:#1A7A4A!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  .metric-badge.warn{background:#FFFBEB!important;color:#B45309!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  .metric-badge.bad{background:#FEF0EE!important;color:#C0392B!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  #r_tasks_plan,#r_tasks_done,#r_tasks_conc{background:#f5f5f5!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+<header>
+  <div class="header-left">
+    <img src="data:image/jpeg;base64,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" class="monachi-logo" alt="Mon'Archi">
+    <div class="header-div"></div>
+    <svg class="upwork-logo" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect width="40" height="40" rx="8" fill="rgba(255,255,255,0.15)"/>
+      <path d="M28.5 13c-3.1 0-5.5 2-6.4 5.2l-2-5.2H16v8.3c0 2-1.6 3.6-3.6 3.6S8.8 23.3 8.8 21.3V13H5v8.3C5 25.5 8.1 28.6 12.4 28.6s7.4-3.1 7.4-7.3v-1.4c.7 2.1 2.9 4.3 5.5 5l-1.9 3.4h4.1l1.7-3.1c.5.1 1 .1 1.4.1 4.1 0 7.4-3.3 7.4-7.3C38 16.1 33.6 13 28.5 13zm0 10.9c-.6 0-1.2-.1-1.7-.3l1.3-2.4h-4.1l-.8 1.4c-.8-1-1.3-2.2-1.3-3.6C22 16.7 24.9 16 28.5 16c2.4 0 5.7 1.3 5.7 4-.1 2.2-2.4 3.9-5.7 3.9z" fill="white"/>
+    </svg>
+    <h1>Upwork / Weekly Report</h1>
+  </div>
+  <span id="today-date"></span>
+</header>
+
+<!-- PERIOD -->
+<div class="card no-print">
+  <div class="card-title">Період</div>
+  <div class="g3">
+    <div class="field"><label>Місяць</label>
+      <select id="sel-month" onchange="updateWeeks();calc()"><option value="">— обрати —</option></select>
+    </div>
+    <div class="field"><label>Тиждень</label>
+      <select id="sel-week" onchange="calc()"><option value="">— обрати —</option></select>
+    </div>
+    <div class="field"><label>Менеджер</label>
+      <input type="text" id="manager" placeholder="Ім'я менеджера" oninput="calc()">
+    </div>
+  </div>
+</div>
+
+<!-- PLAN -->
+<div class="card no-print">
+  <div class="card-title">План на тиждень</div>
+
+  <div class="sub">
+    <div class="sub-title mb-t">Manual Bidding</div>
+    <div class="g4 mb8">
+      <div class="field"><label>Cover Letters</label><input type="number" id="pp_mb_cl" placeholder="0" oninput="calc()"></div>
+      <div class="field"><label>Viewed</label><input type="number" id="pp_mb_v" placeholder="0" oninput="calc()"></div>
+      <div class="field"><label>Answers</label><input type="number" id="pp_mb_a" placeholder="0" oninput="calc()"></div>
+      <div class="field"><label>Calls</label><input type="number" id="pp_mb_c" placeholder="0" oninput="calc()"></div>
+    </div>
+    <div class="g3">
+      <div class="field"><label>Qualified Leads</label><input type="number" id="pp_mb_ql" placeholder="0" oninput="calc()"></div>
+      <div class="field"><label>Contracts</label><input type="number" id="pp_mb_co" placeholder="0" oninput="calc()"></div>
+    </div>
+  </div>
+
+  <div class="sub">
+    <div class="sub-title ol-t">Organic Leads</div>
+    <div class="conv-cols">
+      <div>
+        <div class="conv-col-title">Invites</div>
+        <div class="field mb8"><label>Invites</label><input type="number" id="pp_ol_inv" placeholder="0" oninput="calc()"></div>
+        <div class="field mb8"><label>Calls</label><input type="number" id="pp_ol_inv_c" placeholder="0" oninput="calc()"></div>
+        <div class="field mb8"><label>Qualified Leads</label><input type="number" id="pp_ol_inv_ql" placeholder="0" oninput="calc()"></div>
+        <div class="field"><label>Contracts</label><input type="number" id="pp_ol_inv_co" placeholder="0" oninput="calc()"></div>
+      </div>
+      <div>
+        <div class="conv-col-title">Direct Messages</div>
+        <div class="field mb8"><label>Direct Messages</label><input type="number" id="pp_ol_dm" placeholder="0" oninput="calc()"></div>
+        <div class="field mb8"><label>Calls</label><input type="number" id="pp_ol_dm_c" placeholder="0" oninput="calc()"></div>
+        <div class="field mb8"><label>Qualified Leads</label><input type="number" id="pp_ol_dm_ql" placeholder="0" oninput="calc()"></div>
+        <div class="field"><label>Contracts</label><input type="number" id="pp_ol_dm_co" placeholder="0" oninput="calc()"></div>
+      </div>
+      <div>
+        <div class="conv-col-title">Project Catalog</div>
+        <div class="field mb8"><label>Project Catalog</label><input type="number" id="pp_ol_pc" placeholder="0" oninput="calc()"></div>
+        <div class="field mb8"><label>Calls</label><input type="number" id="pp_ol_pc_c" placeholder="0" oninput="calc()"></div>
+        <div class="field mb8"><label>Qualified Leads</label><input type="number" id="pp_ol_pc_ql" placeholder="0" oninput="calc()"></div>
+        <div class="field"><label>Contracts</label><input type="number" id="pp_ol_pc_co" placeholder="0" oninput="calc()"></div>
+      </div>
+      <div>
+        <div class="conv-col-title">Consultation</div>
+        <div class="field mb8"><label>Consultation</label><input type="number" id="pp_ol_con" placeholder="0" oninput="calc()"></div>
+        <div class="field mb8"><label>Calls</label><input type="number" id="pp_ol_con_c" placeholder="0" oninput="calc()"></div>
+        <div class="field mb8"><label>Qualified Leads</label><input type="number" id="pp_ol_con_ql" placeholder="0" oninput="calc()"></div>
+        <div class="field"><label>Contracts</label><input type="number" id="pp_ol_con_co" placeholder="0" oninput="calc()"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sub">
+    <div class="sub-title gm-t">GetMany</div>
+    <div class="g4 mb8">
+      <div class="field"><label>Cover Letters</label><input type="number" id="pp_gm_cl" placeholder="0" oninput="calc()"></div>
+      <div class="field"><label>Viewed</label><input type="number" id="pp_gm_v" placeholder="0" oninput="calc()"></div>
+      <div class="field"><label>Answers</label><input type="number" id="pp_gm_a" placeholder="0" oninput="calc()"></div>
+      <div class="field"><label>Calls</label><input type="number" id="pp_gm_c" placeholder="0" oninput="calc()"></div>
+    </div>
+    <div class="g3">
+      <div class="field"><label>Qualified Leads</label><input type="number" id="pp_gm_ql" placeholder="0" oninput="calc()"></div>
+      <div class="field"><label>Contracts</label><input type="number" id="pp_gm_co" placeholder="0" oninput="calc()"></div>
+    </div>
+  </div>
+</div>
+
+<!-- FACT -->
+<div class="card no-print">
+  <div class="card-title">Виконано за тиждень</div>
+
+  <div class="sub">
+    <div class="sub-title mb-t">Manual Bidding</div>
+    <div class="g4 mb8">
+      <div class="field"><label>Cover Letters</label><input type="number" id="mb_cl" placeholder="0" oninput="calc()"></div>
+      <div class="field"><label>Viewed</label><input type="number" id="mb_v" placeholder="0" oninput="calc()"></div>
+      <div class="field"><label>Answers</label><input type="number" id="mb_a" placeholder="0" oninput="calc()"></div>
+      <div class="field"><label>Calls</label><input type="number" id="mb_c" placeholder="0" oninput="calc()"></div>
+    </div>
+    <div class="g4 mb8">
+      <div class="field"><label>Qualified Leads</label><input type="number" id="mb_ql" placeholder="0" oninput="calc()"></div>
+      <div class="field"><label>Contracts</label><input type="number" id="mb_co" placeholder="0" oninput="calc()"></div>
+      <div class="field"><label>Income $</label><input type="number" id="mb_income" placeholder="0" oninput="calc()"></div>
+    </div>
+    <div class="g4">
+      <div class="field"><label>Boosted Proposals</label><input type="number" id="mb_bp" placeholder="0" oninput="calc()"></div>
+      <div class="field"><label>Boosted Answers</label><input type="number" id="mb_ba" placeholder="0" oninput="calc()"></div>
+    </div>
+  </div>
+
+  <div class="sub">
+    <div class="sub-title ol-t">Organic Leads</div>
+    <div class="conv-cols">
+      <div>
+        <div class="conv-col-title">Invites</div>
+        <div class="field mb8"><label>Invites</label><input type="number" id="ol_inv" placeholder="0" oninput="calc()"></div>
+        <div class="field mb8"><label>Calls</label><input type="number" id="ol_inv_c" placeholder="0" oninput="calc()"></div>
+        <div class="field mb8"><label>Qualified Leads</label><input type="number" id="ol_inv_ql" placeholder="0" oninput="calc()"></div>
+        <div class="field"><label>Contracts</label><input type="number" id="ol_inv_co" placeholder="0" oninput="calc()"></div>
+      </div>
+      <div>
+        <div class="conv-col-title">Direct Messages</div>
+        <div class="field mb8"><label>Direct Messages</label><input type="number" id="ol_dm" placeholder="0" oninput="calc()"></div>
+        <div class="field mb8"><label>Calls</label><input type="number" id="ol_dm_c" placeholder="0" oninput="calc()"></div>
+        <div class="field mb8"><label>Qualified Leads</label><input type="number" id="ol_dm_ql" placeholder="0" oninput="calc()"></div>
+        <div class="field"><label>Contracts</label><input type="number" id="ol_dm_co" placeholder="0" oninput="calc()"></div>
+      </div>
+      <div>
+        <div class="conv-col-title">Project Catalog</div>
+        <div class="field mb8"><label>Project Catalog</label><input type="number" id="ol_pc" placeholder="0" oninput="calc()"></div>
+        <div class="field mb8"><label>Calls</label><input type="number" id="ol_pc_c" placeholder="0" oninput="calc()"></div>
+        <div class="field mb8"><label>Qualified Leads</label><input type="number" id="ol_pc_ql" placeholder="0" oninput="calc()"></div>
+        <div class="field"><label>Contracts</label><input type="number" id="ol_pc_co" placeholder="0" oninput="calc()"></div>
+      </div>
+      <div>
+        <div class="conv-col-title">Consultation</div>
+        <div class="field mb8"><label>Consultation</label><input type="number" id="ol_con" placeholder="0" oninput="calc()"></div>
+        <div class="field mb8"><label>Calls</label><input type="number" id="ol_con_c" placeholder="0" oninput="calc()"></div>
+        <div class="field mb8"><label>Qualified Leads</label><input type="number" id="ol_con_ql" placeholder="0" oninput="calc()"></div>
+        <div class="field"><label>Contracts</label><input type="number" id="ol_con_co" placeholder="0" oninput="calc()"></div>
+      </div>
+    </div>
+    <div class="sep"></div>
+    <div class="g4">
+      <div class="field"><label>Income $</label><input type="number" id="ol_income" placeholder="0" oninput="calc()"></div>
+    </div>
+  </div>
+
+  <div class="sub">
+    <div class="sub-title gm-t">GetMany</div>
+    <div class="g4 mb8">
+      <div class="field"><label>Cover Letters</label><input type="number" id="gm_cl" placeholder="0" oninput="calc()"></div>
+      <div class="field"><label>Viewed</label><input type="number" id="gm_v" placeholder="0" oninput="calc()"></div>
+      <div class="field"><label>Answers</label><input type="number" id="gm_a" placeholder="0" oninput="calc()"></div>
+      <div class="field"><label>Calls</label><input type="number" id="gm_c" placeholder="0" oninput="calc()"></div>
+    </div>
+    <div class="g4 mb8">
+      <div class="field"><label>Qualified Leads</label><input type="number" id="gm_ql" placeholder="0" oninput="calc()"></div>
+      <div class="field"><label>Contracts</label><input type="number" id="gm_co" placeholder="0" oninput="calc()"></div>
+      <div class="field"><label>Income $</label><input type="number" id="gm_income" placeholder="0" oninput="calc()"></div>
+    </div>
+    <div class="g4">
+      <div class="field"><label>Boosted Proposals</label><input type="number" id="gm_bp" placeholder="0" oninput="calc()"></div>
+      <div class="field"><label>Boosted Answers</label><input type="number" id="gm_ba" placeholder="0" oninput="calc()"></div>
+    </div>
+  </div>
+</div>
+
+<!-- TASKS INPUT -->
+<div class="card no-print">
+  <div class="card-title">Завдання</div>
+  <div class="g3">
+    <div class="field"><label>Заплановані завдання на тиждень</label><textarea id="tasks_plan" placeholder="Введіть заплановані завдання..." oninput="calc()"></textarea></div>
+    <div class="field"><label>Виконані завдання протягом тижня</label><textarea id="tasks_done" placeholder="Введіть виконані завдання..." oninput="calc()"></textarea></div>
+    <div class="field"><label>Висновки</label><textarea id="tasks_conc" placeholder="Введіть висновки..." oninput="calc()"></textarea></div>
+  </div>
+</div>
+
+<!-- COSTS -->
+<div class="card no-print">
+  <div class="card-title">Витрати</div>
+
+  <div class="sub">
+    <div class="sub-title mb-t">Витрати на Manual Bidding</div>
+    <div class="crow"><div class="clabel">Cover Letters Connects</div>
+      <div class="cfields">
+        <div class="field"><label>Connects</label><input type="number" id="mb_c_cl_n" placeholder="0" oninput="calcCosts()"></div>
+        <div class="field"><label>$</label><input type="text" id="mb_c_cl_d" readonly placeholder="авто"></div>
+      </div>
+    </div>
+    <div class="crow"><div class="clabel">Boosted Connects</div>
+      <div class="cfields">
+        <div class="field"><label>Connects</label><input type="number" id="mb_c_boost_n" placeholder="0" oninput="calcCosts()"></div>
+        <div class="field"><label>$</label><input type="text" id="mb_c_boost_d" readonly placeholder="авто"></div>
+      </div>
+    </div>
+    <div class="crow"><div class="clabel">Availability Badge</div>
+      <div class="cfields">
+        <div class="field"><label>Connects</label><input type="number" id="mb_c_badge_n" placeholder="0" oninput="calcCosts()"></div>
+        <div class="field"><label>$</label><input type="text" id="mb_c_badge_d" readonly placeholder="авто"></div>
+      </div>
+    </div>
+    <div class="crow"><div class="clabel">Boost Profile</div>
+      <div class="cfields">
+        <div class="field"><label>Connects</label><input type="number" id="mb_c_profile_n" placeholder="0" oninput="calcCosts()"></div>
+        <div class="field"><label>$</label><input type="text" id="mb_c_profile_d" readonly placeholder="авто"></div>
+      </div>
+    </div>
+    <div class="crow"><div class="clabel">Return</div>
+      <div class="cfields">
+        <div class="field"><label>Connects</label><input type="number" id="mb_c_ret_n" placeholder="0" oninput="calcCosts()"></div>
+        <div class="field"><label>$</label><input type="text" id="mb_c_ret_d" readonly placeholder="авто"></div>
+      </div>
+    </div>
+    <div class="crow"><div class="clabel">Additional Costs</div>
+      <div class="cfields">
+        <div class="field"><label>Connects</label><input type="number" id="mb_c_extra_n" placeholder="0" oninput="calcCosts()"></div>
+        <div class="field"><label>$</label><input type="text" id="mb_c_extra_d" readonly placeholder="авто"></div>
+      </div>
+    </div>
+    <div class="sep"></div>
+    <div class="crow"><div class="clabel" style="font-weight:600;color:var(--text)">Total MB</div>
+      <div class="cfields">
+        <div class="field"><label>Connects</label><input type="text" id="mb_total_n" readonly placeholder="авто"></div>
+        <div class="field"><label>$</label><input type="text" id="mb_total_d" readonly placeholder="авто"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sub">
+    <div class="sub-title gm-t">Витрати на GetMany</div>
+    <div class="crow"><div class="clabel">Subscription</div>
+      <div class="cfields">
+        <div class="field"><label>$</label><input type="number" id="gm_c_sub_usd" placeholder="0.00" oninput="calcCosts()"></div>
+        <div class="field"></div>
+      </div>
+    </div>
+    <div class="crow"><div class="clabel">Cover Letters Connects</div>
+      <div class="cfields">
+        <div class="field"><label>Connects</label><input type="number" id="gm_c_cl_n" placeholder="0" oninput="calcCosts()"></div>
+        <div class="field"><label>$</label><input type="text" id="gm_c_cl_d" readonly placeholder="авто"></div>
+      </div>
+    </div>
+    <div class="crow"><div class="clabel">Boosted Connects</div>
+      <div class="cfields">
+        <div class="field"><label>Connects</label><input type="number" id="gm_c_boost_n" placeholder="0" oninput="calcCosts()"></div>
+        <div class="field"><label>$</label><input type="text" id="gm_c_boost_d" readonly placeholder="авто"></div>
+      </div>
+    </div>
+    <div class="crow"><div class="clabel">Return</div>
+      <div class="cfields">
+        <div class="field"><label>Connects</label><input type="number" id="gm_c_ret_n" placeholder="0" oninput="calcCosts()"></div>
+        <div class="field"><label>$</label><input type="text" id="gm_c_ret_d" readonly placeholder="авто"></div>
+      </div>
+    </div>
+    <div class="crow"><div class="clabel">Additional Costs</div>
+      <div class="cfields">
+        <div class="field"><label>Connects</label><input type="number" id="gm_c_extra_n" placeholder="0" oninput="calcCosts()"></div>
+        <div class="field"><label>$</label><input type="text" id="gm_c_extra_d" readonly placeholder="авто"></div>
+      </div>
+    </div>
+    <div class="sep"></div>
+    <div class="crow"><div class="clabel" style="font-weight:600;color:var(--text)">Total GM</div>
+      <div class="cfields">
+        <div class="field"><label>Connects</label><input type="text" id="gm_total_n" readonly placeholder="авто"></div>
+        <div class="field"><label>$</label><input type="text" id="gm_total_d" readonly placeholder="авто"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sep"></div>
+  <div class="crow"><div class="clabel" style="font-weight:600;font-size:0.8rem;color:var(--text)">Загальний Total</div>
+    <div class="cfields">
+      <div class="field"><label>Connects</label><input type="text" id="all_total_n" readonly placeholder="авто"></div>
+      <div class="field"><label>$</label><input type="text" id="all_total_d" readonly placeholder="авто"></div>
+    </div>
+  </div>
+</div>
+
+<!-- RESULTS -->
+<div class="hidden" id="results-card">
+
+  <!-- PAGE 1: MB -->
+  <div class="print-page">
+    <div class="card">
+      <div class="card-title" id="r_header_mb">Результати</div>
+      <div class="sub">
+        <div class="sub-title mb-t">Manual Bidding</div>
+        <div class="dlabel">Активність</div>
+        <div class="mg" id="r_mb_activity"></div>
+        <div class="dlabel">Конверсія</div>
+        <div class="mg" id="r_mb_conv"></div>
+        <div class="dlabel">Витрати</div>
+        <div class="mg" id="r_mb_costs"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAGE 2: OL -->
+  <div class="print-page">
+    <div class="card">
+      <div class="card-title" id="r_header_ol">Результати</div>
+      <div class="sub">
+        <div class="sub-title ol-t">Organic Leads</div>
+        <div class="dlabel">Активність</div>
+        <div class="mg" id="r_ol_activity"></div>
+        <div class="dlabel">Конверсія</div>
+        <div class="conv-cols" id="r_ol_conv"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAGE 3: GM -->
+  <div class="print-page">
+    <div class="card">
+      <div class="card-title" id="r_header_gm">Результати</div>
+      <div class="sub">
+        <div class="sub-title gm-t">GetMany</div>
+        <div class="dlabel">Активність</div>
+        <div class="mg" id="r_gm_activity"></div>
+        <div class="dlabel">Конверсія</div>
+        <div class="mg" id="r_gm_conv"></div>
+        <div class="dlabel">Витрати</div>
+        <div class="mg" id="r_gm_costs"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAGE 4: Summary + Tasks -->
+  <div class="print-page">
+    <div class="card">
+      <div class="card-title" id="r_header_sum">Загальний результат за тиждень</div>
+      <div class="mg" id="r_summary"></div>
+      <div class="dlabel" style="margin-top:1.2rem">Завдання</div>
+      <div class="g3">
+        <div>
+          <div style="font-size:0.68rem;font-family:var(--sans);font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:0.04em;margin-bottom:5px">Заплановані завдання</div>
+          <div id="r_tasks_plan" style="font-family:var(--sans);font-size:0.83rem;line-height:1.6;white-space:pre-wrap;background:var(--bg);border:1px solid var(--border);border-radius:7px;padding:0.65rem 0.9rem;min-height:55px;color:var(--muted)">—</div>
+        </div>
+        <div>
+          <div style="font-size:0.68rem;font-family:var(--sans);font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:0.04em;margin-bottom:5px">Виконані завдання</div>
+          <div id="r_tasks_done" style="font-family:var(--sans);font-size:0.83rem;line-height:1.6;white-space:pre-wrap;background:var(--bg);border:1px solid var(--border);border-radius:7px;padding:0.65rem 0.9rem;min-height:55px;color:var(--muted)">—</div>
+        </div>
+        <div>
+          <div style="font-size:0.68rem;font-family:var(--sans);font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:0.04em;margin-bottom:5px">Висновки</div>
+          <div id="r_tasks_conc" style="font-family:var(--sans);font-size:0.83rem;line-height:1.6;white-space:pre-wrap;background:var(--bg);border:1px solid var(--border);border-radius:7px;padding:0.65rem 0.9rem;min-height:55px;color:var(--muted)">—</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="actions no-print">
+    <button class="primary" onclick="exportPDF()">↓ Завантажити PDF</button>
+    <button onclick="copyText()">Скопіювати текст</button>
+    <span style="font-size:0.68rem;color:var(--muted);font-family:var(--mono)">У діалозі друку: вимкни «Колонтитули»</span>
+  </div>
+  <div id="report-data" style="display:none"></div>
+</div>
+
+</div>
+<script>
+document.getElementById('today-date').textContent=new Date().toLocaleDateString('uk-UA',{day:'2-digit',month:'2-digit',year:'numeric'});
+document.querySelectorAll('textarea').forEach(ta=>{ta.addEventListener('input',function(){this.style.height='auto';this.style.height=this.scrollHeight+'px';});});
+
+const WEEKS={
+  'Січень':  [['Тиждень 1','01.01–04.01'],['Тиждень 2','05.01–11.01'],['Тиждень 3','12.01–18.01'],['Тиждень 4','19.01–25.01'],['Тиждень 5','26.01–31.01']],
+  'Лютий':   [['Тиждень 1','01.02–01.02'],['Тиждень 2','02.02–08.02'],['Тиждень 3','09.02–15.02'],['Тиждень 4','16.02–22.02'],['Тиждень 5','23.02–28.02']],
+  'Березень':[['Тиждень 1','01.03–01.03'],['Тиждень 2','02.03–08.03'],['Тиждень 3','09.03–15.03'],['Тиждень 4','16.03–22.03'],['Тиждень 5','23.03–29.03'],['Тиждень 6','30.03–31.03']],
+  'Квітень': [['Тиждень 1','01.04–05.04'],['Тиждень 2','06.04–12.04'],['Тиждень 3','13.04–19.04'],['Тиждень 4','20.04–26.04'],['Тиждень 5','27.04–30.04']],
+  'Травень': [['Тиждень 1','01.05–03.05'],['Тиждень 2','04.05–10.05'],['Тиждень 3','11.05–17.05'],['Тиждень 4','18.05–24.05'],['Тиждень 5','25.05–31.05']],
+  'Червень': [['Тиждень 1','01.06–07.06'],['Тиждень 2','08.06–14.06'],['Тиждень 3','15.06–21.06'],['Тиждень 4','22.06–28.06'],['Тиждень 5','29.06–30.06']],
+  'Липень':  [['Тиждень 1','01.07–05.07'],['Тиждень 2','06.07–12.07'],['Тиждень 3','13.07–19.07'],['Тиждень 4','20.07–26.07'],['Тиждень 5','27.07–31.07']],
+  'Серпень': [['Тиждень 1','01.08–02.08'],['Тиждень 2','03.08–09.08'],['Тиждень 3','10.08–16.08'],['Тиждень 4','17.08–23.08'],['Тиждень 5','24.08–30.08'],['Тиждень 6','31.08–31.08']],
+  'Вересень':[['Тиждень 1','01.09–06.09'],['Тиждень 2','07.09–13.09'],['Тиждень 3','14.09–20.09'],['Тиждень 4','21.09–27.09'],['Тиждень 5','28.09–30.09']],
+  'Жовтень': [['Тиждень 1','01.10–04.10'],['Тиждень 2','05.10–11.10'],['Тиждень 3','12.10–18.10'],['Тиждень 4','19.10–25.10'],['Тиждень 5','26.10–31.10']],
+  'Листопад':[['Тиждень 1','01.11–01.11'],['Тиждень 2','02.11–08.11'],['Тиждень 3','09.11–15.11'],['Тиждень 4','16.11–22.11'],['Тиждень 5','23.11–29.11'],['Тиждень 6','30.11–30.11']],
+  'Грудень': [['Тиждень 1','01.12–06.12'],['Тиждень 2','07.12–13.12'],['Тиждень 3','14.12–20.12'],['Тиждень 4','21.12–27.12'],['Тиждень 5','28.12–31.12']],
+};
+const selMonth=document.getElementById('sel-month');
+const selWeek=document.getElementById('sel-week');
+Object.keys(WEEKS).forEach(m=>{const o=document.createElement('option');o.value=m;o.textContent=m;selMonth.appendChild(o);});
+function updateWeeks(){
+  const m=selMonth.value;selWeek.innerHTML='<option value="">— обрати —</option>';
+  if(!m)return;
+  WEEKS[m].forEach(([w,d])=>{const o=document.createElement('option');o.value=d;o.textContent=w+' ('+d+')';selWeek.appendChild(o);});
+}
+
+const RATE=0.15;
+function nv(id){return parseFloat(document.getElementById(id).value)||0;}
+function sv(id){const el=document.getElementById(id);return el?(el.value!==undefined?el.value:el.textContent).trim():'';}
+function ta(id){const el=document.getElementById(id);return el?el.value.trim():'';}
+
+function pct(a,b){return b?(a/b*100):null;}
+function fp(v,d=1){return v===null||isNaN(v)?'—':v.toFixed(d)+'%';}
+
+function bcls(f,p){if(!p)return'';const r=f/p;if(r>=0.9)return'ok';if(r>=0.6)return'warn';return'bad';}
+
+function mc(label,value,bc,bt){
+  return`<div class="metric"><div class="metric-label">${label}</div><div class="metric-value">${value}</div>${bc?`<div class="metric-badge ${bc}">${bt}</div>`:''}</div>`;
+}
+function pc(label,fact,plan){
+  const bc=plan?bcls(fact,plan):'';
+  const bt=plan?Math.round(fact/plan*100)+'%':'';
+  return mc(label,String(fact),bc,bt);
+}
+function costCard(label,val,isExp){
+  if(!val)return mc(label,'$0.00','','');
+  return mc(label,(isExp?'-':'+')+'\$'+Math.abs(val).toFixed(2),isExp?'bad':'ok',isExp?'витрата':'повернення');
+}
+
+function calcCostGroup(items){
+  let tn=0,td=0;
+  items.forEach(({ni,di,exp})=>{
+    const c=parseFloat(document.getElementById(ni).value)||0;
+    const d=c*RATE;
+    document.getElementById(di).value=c?(exp?'-':'+')+'\$'+d.toFixed(2):'';
+    if(exp){tn-=c;td-=d;}else{tn+=c;td+=d;}
+  });
+  return{tn,td};
+}
+
+function calcCosts(){
+  const mb=calcCostGroup([
+    {ni:'mb_c_cl_n',di:'mb_c_cl_d',exp:true},
+    {ni:'mb_c_boost_n',di:'mb_c_boost_d',exp:true},
+    {ni:'mb_c_badge_n',di:'mb_c_badge_d',exp:true},
+    {ni:'mb_c_profile_n',di:'mb_c_profile_d',exp:true},
+    {ni:'mb_c_ret_n',di:'mb_c_ret_d',exp:false},
+    {ni:'mb_c_extra_n',di:'mb_c_extra_d',exp:true},
+  ]);
+  document.getElementById('mb_total_n').value=(mb.tn>=0?'+':'')+mb.tn;
+  document.getElementById('mb_total_d').value=(mb.td>=0?'+':'')+mb.td.toFixed(2)+' \$';
+
+  const gm=calcCostGroup([
+    {ni:'gm_c_cl_n',di:'gm_c_cl_d',exp:true},
+    {ni:'gm_c_boost_n',di:'gm_c_boost_d',exp:true},
+    {ni:'gm_c_ret_n',di:'gm_c_ret_d',exp:false},
+    {ni:'gm_c_extra_n',di:'gm_c_extra_d',exp:true},
+  ]);
+  const sub_usd=parseFloat(document.getElementById('gm_c_sub_usd').value)||0;
+  const gm_td_final=gm.td-sub_usd;
+  document.getElementById('gm_total_n').value=(gm.tn>=0?'+':'')+gm.tn;
+  document.getElementById('gm_total_d').value=(gm_td_final>=0?'+':'')+gm_td_final.toFixed(2)+' \$';
+
+  const allN=mb.tn+gm.tn;
+  const allD=mb.td+gm_td_final;
+  document.getElementById('all_total_n').value=(allN>=0?'+':'')+allN;
+  document.getElementById('all_total_d').value=(allD>=0?'+':'')+allD.toFixed(2)+' \$';
+  calc();
+}
+
+function buildMBConv(mb,mb_cl_d,mb_boost_d){
+  const cv_pv=pct(mb.v,mb.cl);
+  const cv_pa=pct(mb.a,mb.cl);
+  const cv_ac=pct(mb.c,mb.a);
+  const cv_cql=pct(mb.ql,mb.c);
+  const cv_qlco=pct(mb.co,mb.ql);
+  const cv_bpba=pct(mb.ba,mb.bp);
+  const cpl=mb.a?(mb_cl_d+mb_boost_d)/mb.a:null;
+  return[
+    mc('Cover Letters → Viewed',fp(cv_pv),'',''),
+    mc('Cover Letters → Answer',fp(cv_pa),'',''),
+    mc('Answer → Call',fp(cv_ac),'',''),
+    mc('Call → Qualified Leads',fp(cv_cql),'',''),
+    mc('Qualified Leads → Contract',fp(cv_qlco),'',''),
+    mc('Boosted Proposals → Boosted Answers',fp(cv_bpba),'',''),
+    mc('CPL',cpl!==null?'\$'+cpl.toFixed(2):'—','',''),
+  ].join('');
+}
+
+function buildGMConv(gm,gm_cl_d,gm_boost_d){
+  const cv_pv=pct(gm.v,gm.cl);
+  const cv_pa=pct(gm.a,gm.cl);
+  const cv_ac=pct(gm.c,gm.a);
+  const cv_cql=pct(gm.ql,gm.c);
+  const cv_qlco=pct(gm.co,gm.ql);
+  const cv_bpba=pct(gm.ba,gm.bp);
+  const cpl=gm.a?(gm_cl_d+gm_boost_d)/gm.a:null;
+  return[
+    mc('Cover Letters → Viewed',fp(cv_pv),'',''),
+    mc('Cover Letters → Answer',fp(cv_pa),'',''),
+    mc('Answer → Call',fp(cv_ac),'',''),
+    mc('Call → Qualified Leads',fp(cv_cql),'',''),
+    mc('Qualified Leads → Contract',fp(cv_qlco),'',''),
+    mc('Boosted Proposals → Boosted Answers',fp(cv_bpba),'',''),
+    mc('CPL',cpl!==null?'\$'+cpl.toFixed(2):'—','',''),
+  ].join('');
+}
+
+function olConvCol(title,source,calls,ql,co){
+  return`<div>
+    <div class="conv-col-title">${title}</div>
+    ${mc(title+' → Calls',fp(pct(calls,source)),'','')}
+    ${mc('Calls → Qualified Leads',fp(pct(ql,calls)),'','')}
+    ${mc('Qualified Leads → Contracts',fp(pct(co,ql)),'','')}
+  </div>`;
+}
+
+function calc(){
+  const mb={cl:nv('mb_cl'),v:nv('mb_v'),a:nv('mb_a'),c:nv('mb_c'),ql:nv('mb_ql'),co:nv('mb_co'),income:nv('mb_income'),bp:nv('mb_bp'),ba:nv('mb_ba')};
+  const ol={
+    inv:nv('ol_inv'),    inv_c:nv('ol_inv_c'),    inv_ql:nv('ol_inv_ql'),    inv_co:nv('ol_inv_co'),
+    dm:nv('ol_dm'),      dm_c:nv('ol_dm_c'),      dm_ql:nv('ol_dm_ql'),      dm_co:nv('ol_dm_co'),
+    pc:nv('ol_pc'),      pc_c:nv('ol_pc_c'),      pc_ql:nv('ol_pc_ql'),      pc_co:nv('ol_pc_co'),
+    con:nv('ol_con'),    con_c:nv('ol_con_c'),    con_ql:nv('ol_con_ql'),    con_co:nv('ol_con_co'),
+    income:nv('ol_income')
+  };
+  const gm={cl:nv('gm_cl'),v:nv('gm_v'),a:nv('gm_a'),c:nv('gm_c'),ql:nv('gm_ql'),co:nv('gm_co'),income:nv('gm_income'),bp:nv('gm_bp'),ba:nv('gm_ba')};
+
+  const pp_mb={cl:nv('pp_mb_cl'),v:nv('pp_mb_v'),a:nv('pp_mb_a'),c:nv('pp_mb_c'),ql:nv('pp_mb_ql'),co:nv('pp_mb_co')};
+  const pp_ol={
+    inv:nv('pp_ol_inv'),    inv_c:nv('pp_ol_inv_c'),    inv_ql:nv('pp_ol_inv_ql'),    inv_co:nv('pp_ol_inv_co'),
+    dm:nv('pp_ol_dm'),      dm_c:nv('pp_ol_dm_c'),      dm_ql:nv('pp_ol_dm_ql'),      dm_co:nv('pp_ol_dm_co'),
+    pc:nv('pp_ol_pc'),      pc_c:nv('pp_ol_pc_c'),      pc_ql:nv('pp_ol_pc_ql'),      pc_co:nv('pp_ol_pc_co'),
+    con:nv('pp_ol_con'),    con_c:nv('pp_ol_con_c'),    con_ql:nv('pp_ol_con_ql'),    con_co:nv('pp_ol_con_co'),
+  };
+  const pp_gm={cl:nv('pp_gm_cl'),v:nv('pp_gm_v'),a:nv('pp_gm_a'),c:nv('pp_gm_c'),ql:nv('pp_gm_ql'),co:nv('pp_gm_co')};
+
+  const mb_cl_d=(nv('mb_c_cl_n'))*RATE;
+  const mb_boost_d=(nv('mb_c_boost_n'))*RATE;
+  const mb_badge_d=(nv('mb_c_badge_n'))*RATE;
+  const mb_profile_d=(nv('mb_c_profile_n'))*RATE;
+  const mb_ret_d=(nv('mb_c_ret_n'))*RATE;
+  const mb_extra_d=(nv('mb_c_extra_n'))*RATE;
+  const mb_total_d=mb_ret_d-mb_cl_d-mb_boost_d-mb_badge_d-mb_profile_d-mb_extra_d;
+
+  const sub_usd=parseFloat(document.getElementById('gm_c_sub_usd').value)||0;
+  const gm_cl_d=(nv('gm_c_cl_n'))*RATE;
+  const gm_boost_d=(nv('gm_c_boost_n'))*RATE;
+  const gm_ret_d=(nv('gm_c_ret_n'))*RATE;
+  const gm_extra_d=(nv('gm_c_extra_n'))*RATE;
+  const gm_total_d=gm_ret_d-sub_usd-gm_cl_d-gm_boost_d-gm_extra_d;
+
+  const all_total_d=mb_total_d+gm_total_d;
+  const total_income=mb.income+ol.income+gm.income;
+  const profit=total_income+all_total_d;
+
+  const hasData=mb.cl||mb.a||ol.inv||ol.dm||ol.pc||ol.con||gm.cl||gm.a;
+  if(!hasData){document.getElementById('results-card').classList.add('hidden');return;}
+
+  // MB Activity
+  document.getElementById('r_mb_activity').innerHTML=[
+    pc('Cover Letters',mb.cl,pp_mb.cl),pc('Viewed',mb.v,pp_mb.v),
+    pc('Answers',mb.a,pp_mb.a),pc('Calls',mb.c,pp_mb.c),
+    pc('Qualified Leads',mb.ql,pp_mb.ql),pc('Contracts',mb.co,pp_mb.co),
+  ].join('');
+  document.getElementById('r_mb_conv').innerHTML=buildMBConv(mb,mb_cl_d,mb_boost_d);
+  document.getElementById('r_mb_costs').innerHTML=[
+    costCard('CL Connects',mb_cl_d,true),costCard('Boosted Connects',mb_boost_d,true),
+    costCard('Availability Badge',mb_badge_d,true),costCard('Boost Profile',mb_profile_d,true),
+    costCard('Return',mb_ret_d,false),costCard('Additional Costs',mb_extra_d,true),
+    `<div class="total-row"><div class="metric-label">Total MB</div><div class="metric-value">${mb_total_d>=0?'+':''}\$${Math.abs(mb_total_d).toFixed(2)}</div></div>`,
+  ].join('');
+
+  // OL Activity
+  document.getElementById('r_ol_activity').innerHTML=[
+    pc('Invites',ol.inv,pp_ol.inv),          pc('Invites Calls',ol.inv_c,pp_ol.inv_c),
+    pc('Direct Messages',ol.dm,pp_ol.dm),    pc('DM Calls',ol.dm_c,pp_ol.dm_c),
+    pc('Project Catalog',ol.pc,pp_ol.pc),    pc('PC Calls',ol.pc_c,pp_ol.pc_c),
+    pc('Consultation',ol.con,pp_ol.con),     pc('Consultation Calls',ol.con_c,pp_ol.con_c),
+    pc('Qualified Leads',ol.inv_ql+ol.dm_ql+ol.pc_ql+ol.con_ql,pp_ol.inv_ql+pp_ol.dm_ql+pp_ol.pc_ql+pp_ol.con_ql),
+    pc('Contracts',ol.inv_co+ol.dm_co+ol.pc_co+ol.con_co,pp_ol.inv_co+pp_ol.dm_co+pp_ol.pc_co+pp_ol.con_co),
+  ].join('');
+
+  // OL Conv — 4 columns, each with own calls/ql/co
+  document.getElementById('r_ol_conv').innerHTML=[
+    olConvCol('Invites',    ol.inv,  ol.inv_c,  ol.inv_ql,  ol.inv_co),
+    olConvCol('Direct Messages', ol.dm, ol.dm_c, ol.dm_ql, ol.dm_co),
+    olConvCol('Project Catalog', ol.pc, ol.pc_c, ol.pc_ql, ol.pc_co),
+    olConvCol('Consultation',    ol.con,ol.con_c,ol.con_ql, ol.con_co),
+  ].join('');
+
+  // GM Activity
+  document.getElementById('r_gm_activity').innerHTML=[
+    pc('Cover Letters',gm.cl,pp_gm.cl),pc('Viewed',gm.v,pp_gm.v),
+    pc('Answers',gm.a,pp_gm.a),pc('Calls',gm.c,pp_gm.c),
+    pc('Qualified Leads',gm.ql,pp_gm.ql),pc('Contracts',gm.co,pp_gm.co),
+  ].join('');
+  document.getElementById('r_gm_conv').innerHTML=buildGMConv(gm,gm_cl_d,gm_boost_d);
+  document.getElementById('r_gm_costs').innerHTML=[
+    gm_sub_usd_card(sub_usd),
+    costCard('CL Connects',gm_cl_d,true),costCard('Boosted Connects',gm_boost_d,true),
+    costCard('Return',gm_ret_d,false),costCard('Additional Costs',gm_extra_d,true),
+    `<div class="total-row"><div class="metric-label">Total GM</div><div class="metric-value">${gm_total_d>=0?'+':''}\$${Math.abs(gm_total_d).toFixed(2)}</div></div>`,
+  ].join('');
+
+  // Summary
+  const total_cl=mb.cl+gm.cl;
+  const total_answers=mb.a+ol.inv+ol.dm+ol.pc+ol.con+gm.a;
+  const total_conv=pct(total_answers,total_cl);
+  document.getElementById('r_summary').innerHTML=[
+    `<div class="total-row"><div class="metric-label">Total Cover Letters</div><div class="metric-value">${total_cl}</div></div>`,
+    `<div class="total-row"><div class="metric-label">Total Answers</div><div class="metric-value">${total_answers}</div></div>`,
+    `<div class="total-row"><div class="metric-label">Total Conversion</div><div class="metric-value">${fp(total_conv)}</div></div>`,
+    `<div class="total-row"><div class="metric-label">Total Витрати</div><div class="metric-value">${all_total_d>=0?'+':''}\$${Math.abs(all_total_d).toFixed(2)}</div></div>`,
+    `<div class="total-row"><div class="metric-label">Total Income</div><div class="metric-value">+\$${total_income.toFixed(2)}</div></div>`,
+    `<div class="profit-row"><div class="metric-label">Прибуток</div><div class="metric-value">${profit>=0?'+':''}\$${profit.toFixed(2)}</div></div>`,
+  ].join('');
+
+  const ht=[selMonth.value,selWeek.value,sv('manager')].filter(Boolean).join(' · ');
+  const htxt='Результати'+(ht?' — '+ht:'');
+  ['r_header_mb','r_header_ol','r_header_gm'].forEach(id=>document.getElementById(id).textContent=htxt);
+  document.getElementById('r_header_sum').textContent='Загальний результат'+(ht?' — '+ht:'');
+
+  document.getElementById('r_tasks_plan').textContent=ta('tasks_plan')||'—';
+  document.getElementById('r_tasks_done').textContent=ta('tasks_done')||'—';
+  document.getElementById('r_tasks_conc').textContent=ta('tasks_conc')||'—';
+
+  document.getElementById('results-card').classList.remove('hidden');
+}
+
+function gm_sub_usd_card(val){
+  if(!val)return mc('Subscription','\$0.00','','');
+  return mc('Subscription','-\$'+val.toFixed(2),'bad','витрата');
+}
+
+function copyText(){
+  const t=document.getElementById('report-data').textContent;
+  navigator.clipboard.writeText(t).then(()=>{const b=event.target;b.textContent='Скопійовано';setTimeout(()=>b.textContent='Скопіювати текст',1500);});
+}
+function exportPDF(){window.print();}
+</script>
+</body>
+</html>
