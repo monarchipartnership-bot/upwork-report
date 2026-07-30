@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pricing — Mon'Archi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand-mark" href="index.html">
+      <img src="assets/logo.svg" alt="Mon'Archi">
+    </a>
+    <nav class="site-nav">
+      <a href="index.html"><span class="i18n-en">Portfolio</span><span class="i18n-uk" hidden>Портфоліо</span></a>
+      <a href="about.html"><span class="i18n-en">About</span><span class="i18n-uk" hidden>Про нас</span></a>
+      <a href="pricing.html" class="active"><span class="i18n-en">Pricing</span><span class="i18n-uk" hidden>Ціни</span></a>
+    </nav>
+    <div style="display:flex; align-items:center; gap:18px;">
+      <div class="lang-switch">
+        <button class="lang-btn active" data-lang="en">EN</button>
+        <button class="lang-btn" data-lang="uk">UA</button>
+      </div>
+      <div class="header-tag"><span class="i18n-en">Monarchi Portfolio</span><span class="i18n-uk" hidden>Портфоліо Mon'Archi</span></div>
+    </div>
+  </div>
+</header>
+
+<section class="home-hero">
+  <div class="wrap">
+    <div class="eyebrow reveal" style="justify-content:center;"><span class="i18n-en">WORKING TOGETHER</span><span class="i18n-uk" hidden>ЯК МИ ПРАЦЮЄМО</span></div>
+    <h1 class="reveal">
+      <span class="i18n-en">Pricing built around <span class="accent">the size of the account.</span></span>
+      <span class="i18n-uk" hidden>Ціни залежать <span class="accent">від розміру акаунту.</span></span>
+    </h1>
+    <p class="lede reveal">
+      <span class="i18n-en">Fees below are a management fee per advertising channel, per month — separate from the ad budget itself, which is paid directly to Google / Meta / TikTok. Every engagement starts with the same audit, regardless of tier; what changes with budget is the depth of testing, targeting, and reporting.</span>
+      <span class="i18n-uk" hidden>Ціни нижче — це щомісячна плата за ведення одного рекламного каналу, окремо від самого рекламного бюджету, який іде напряму в Google / Meta / TikTok. Кожна співпраця починається з однакового аудиту незалежно від пакету; з ростом бюджету змінюється глибина тестування, таргетингу та звітності.</span>
+    </p>
+  </div>
+</section>
+
+<section class="block tight">
+  <div class="wrap">
+    <div class="block-head">
+      <div class="eyebrow reveal"><span class="i18n-en">ONE-TIME SERVICES</span><span class="i18n-uk" hidden>РАЗОВІ ПОСЛУГИ</span></div>
+      <h2 class="reveal"><span class="i18n-en">Strategy &amp; creative, without a retainer</span><span class="i18n-uk" hidden>Стратегія та креатив без щомісячного супроводу</span></h2>
+    </div>
+
+    <div class="standalone-grid" style="margin-top:40px;">
+      <div class="standalone-card reveal">
+        <div class="eyebrow"><span class="i18n-en">STRATEGY ONLY</span><span class="i18n-uk" hidden>ТІЛЬКИ СТРАТЕГІЯ</span></div>
+        <h3 style="font-family:var(--font-display); font-size:1.3rem; margin-top:10px;">
+          <span class="i18n-en">Strategy Development</span><span class="i18n-uk" hidden>Розробка стратегії</span>
+        </h3>
+        <div class="price-box">
+          <div class="amount">$200 – $400</div>
+          <div class="per"><span class="i18n-en">one-time</span><span class="i18n-uk" hidden>разова оплата</span></div>
+        </div>
+        <p class="note">
+          <span class="i18n-en"><b>Depends on:</b> number of channels covered, competitiveness of the niche, how much audience &amp; competitor research is needed, and requested turnaround time.</span>
+          <span class="i18n-uk" hidden><b>Залежить від:</b> кількості каналів у стратегії, конкурентності ніші, глибини дослідження аудиторії та конкурентів, а також бажаних термінів.</span>
+        </p>
+      </div>
+
+      <div class="standalone-card reveal">
+        <div class="eyebrow"><span class="i18n-en">CREATIVE ONLY</span><span class="i18n-uk" hidden>ТІЛЬКИ КРЕАТИВ</span></div>
+        <h3 style="font-family:var(--font-display); font-size:1.3rem; margin-top:10px;">
+          <span class="i18n-en">Creative Production</span><span class="i18n-uk" hidden>Створення креативів</span>
+        </h3>
+        <div class="price-box">
+          <div class="amount">$400</div>
+          <div class="per"><span class="i18n-en">per batch</span><span class="i18n-uk" hidden>за пакет креативів</span></div>
+        </div>
+        <p class="note">
+          <span class="i18n-en">A batch of ad creatives — static, video/UGC-style, or both — sized to the channels you need, built from your materials or from scratch.</span>
+          <span class="i18n-uk" hidden>Пакет рекламних креативів — статика, відео/UGC-формат або обидва — під потрібні канали, з ваших матеріалів або з нуля.</span>
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= GOOGLE ADS ======================= -->
+<section class="price-category">
+  <div class="wrap">
+    <div class="price-cat-head">
+      <h2 class="reveal">Google Ads</h2>
+      <span class="tag google">Search · Shopping · PMax · YouTube</span>
+    </div>
+    <div class="price-grid">
+
+      <div class="price-card reveal">
+        <div class="band"><span class="i18n-en">Ad budget up to $3,000/mo</span><span class="i18n-uk" hidden>Рекламний бюджет до $3,000/міс</span></div>
+        <div class="price-box">
+          <div class="amount">$1,100</div>
+          <div class="per"><span class="i18n-en">per channel / month</span><span class="i18n-uk" hidden>за канал / місяць</span></div>
+        </div>
+        <div class="includes-label"><span class="i18n-en">WHAT'S INCLUDED</span><span class="i18n-uk" hidden>ЩО ВХОДИТЬ</span></div>
+        <ul class="price-list">
+          <li><span class="i18n-en">Onboarding: brief, terms and format alignment</span><span class="i18n-uk" hidden>Онбординг: бриф, узгодження умов і формату</span></li>
+          <li><span class="i18n-en">Audit of previous campaigns (if any)</span><span class="i18n-uk" hidden>Аудит попередніх кампаній (якщо були)</span></li>
+          <li><span class="i18n-en">Google Analytics, Tag Manager &amp; Merchant Center setup</span><span class="i18n-uk" hidden>Налаштування Google Analytics, Tag Manager і Merchant Center</span></li>
+          <li><span class="i18n-en">Search &amp; Shopping campaign launch</span><span class="i18n-uk" hidden>Запуск Search і Shopping кампаній</span></li>
+          <li><span class="i18n-en">Testing all elements before launch</span><span class="i18n-uk" hidden>Тестування всіх елементів перед запуском</span></li>
+          <li><span class="i18n-en">Weekly &amp; monthly reports (clicks, conversions, CPC, spend)</span><span class="i18n-uk" hidden>Щотижневі та щомісячні звіти (кліки, конверсії, CPC, витрати)</span></li>
+        </ul>
+      </div>
+
+      <div class="price-card reveal">
+        <div class="band"><span class="i18n-en">Ad budget $3,000 – $12,000/mo</span><span class="i18n-uk" hidden>Рекламний бюджет $3,000 – $12,000/міс</span></div>
+        <div class="price-box">
+          <div class="amount">$1,200</div>
+          <div class="per"><span class="i18n-en">per channel / month</span><span class="i18n-uk" hidden>за канал / місяць</span></div>
+        </div>
+        <div class="includes-label"><span class="i18n-en">EVERYTHING ABOVE, PLUS</span><span class="i18n-uk" hidden>УСЕ ВИЩЕ, А ТАКОЖ</span></div>
+        <ul class="price-list">
+          <li class="carried"><span class="i18n-en">Onboarding, audit &amp; tracking setup</span><span class="i18n-uk" hidden>Онбординг, аудит і налаштування трекінгу</span></li>
+          <li class="carried"><span class="i18n-en">Search &amp; Shopping launch, pre-launch testing</span><span class="i18n-uk" hidden>Запуск Search і Shopping, тестування перед запуском</span></li>
+          <li class="carried"><span class="i18n-en">Weekly &amp; monthly reporting</span><span class="i18n-uk" hidden>Щотижнева та щомісячна звітність</span></li>
+          <li><span class="i18n-en">Competitor analysis (websites, ads, opportunities)</span><span class="i18n-uk" hidden>Аналіз конкурентів (сайти, реклама, можливості)</span></li>
+          <li><span class="i18n-en">Target audience research</span><span class="i18n-uk" hidden>Дослідження цільової аудиторії</span></li>
+          <li><span class="i18n-en">Keyword research &amp; Shopping product feed setup</span><span class="i18n-uk" hidden>Дослідження ключових слів і налаштування фіда для Shopping</span></li>
+          <li><span class="i18n-en">Performance Max &amp; Display campaigns</span><span class="i18n-uk" hidden>Кампанії Performance Max і Display</span></li>
+          <li><span class="i18n-en">Testing approaches in month 1, scaling from month 2</span><span class="i18n-uk" hidden>Тестування підходів у 1-й місяць, масштабування з 2-го</span></li>
+        </ul>
+      </div>
+
+      <div class="price-card reveal">
+        <div class="band"><span class="i18n-en">Ad budget $12,000/mo and up</span><span class="i18n-uk" hidden>Рекламний бюджет від $12,000/міс</span></div>
+        <div class="price-box">
+          <div class="amount">$1,200 + 5%</div>
+          <div class="per"><span class="i18n-en">of budget, per channel / month</span><span class="i18n-uk" hidden>від бюджету, за канал / місяць</span></div>
+        </div>
+        <div class="includes-label"><span class="i18n-en">EVERYTHING ABOVE, PLUS</span><span class="i18n-uk" hidden>УСЕ ВИЩЕ, А ТАКОЖ</span></div>
+        <ul class="price-list">
+          <li class="carried"><span class="i18n-en">Full account setup, testing &amp; reporting</span><span class="i18n-uk" hidden>Повне налаштування акаунту, тестування і звітність</span></li>
+          <li class="carried"><span class="i18n-en">Competitor &amp; audience research, PMax &amp; Display</span><span class="i18n-uk" hidden>Аналіз конкурентів і аудиторії, PMax і Display</span></li>
+          <li><span class="i18n-en">Full strategy, visualized as a mind-map (up to 7 working days)</span><span class="i18n-uk" hidden>Повна стратегія у формі mind-map (до 7 робочих днів)</span></li>
+          <li><span class="i18n-en">Video upload &amp; YouTube video ad campaigns</span><span class="i18n-uk" hidden>Завантаження відео та YouTube-кампанії</span></li>
+          <li><span class="i18n-en">Looker Studio dashboard setup</span><span class="i18n-uk" hidden>Налаштування дашборду в Looker Studio</span></li>
+          <li><span class="i18n-en">Continuous scaling of best performers</span><span class="i18n-uk" hidden>Постійне масштабування найкращих кампаній</span></li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ======================= META ADS ======================= -->
+<section class="price-category">
+  <div class="wrap">
+    <div class="price-cat-head">
+      <h2 class="reveal">Meta Ads</h2>
+      <span class="tag meta">Facebook · Instagram</span>
+    </div>
+    <div class="price-grid">
+
+      <div class="price-card reveal">
+        <div class="band"><span class="i18n-en">Ad budget up to $3,000/mo</span><span class="i18n-uk" hidden>Рекламний бюджет до $3,000/міс</span></div>
+        <div class="price-box">
+          <div class="amount">$1,100</div>
+          <div class="per"><span class="i18n-en">per channel / month</span><span class="i18n-uk" hidden>за канал / місяць</span></div>
+        </div>
+        <div class="includes-label"><span class="i18n-en">WHAT'S INCLUDED</span><span class="i18n-uk" hidden>ЩО ВХОДИТЬ</span></div>
+        <ul class="price-list">
+          <li><span class="i18n-en">Competitor analysis, audience research, audit of past campaigns</span><span class="i18n-uk" hidden>Аналіз конкурентів, дослідження аудиторії, аудит попередніх кампаній</span></li>
+          <li><span class="i18n-en">Facebook Pixel, Business Manager, page &amp; profile setup</span><span class="i18n-uk" hidden>Налаштування Facebook Pixel, Business Manager, сторінки й профілів</span></li>
+          <li><span class="i18n-en">Geo-targeting, day-parting, interest targeting</span><span class="i18n-uk" hidden>Гео-таргетинг, таргетинг за часом і інтересами</span></li>
+          <li><span class="i18n-en">Campaign segmentation &amp; testing of approaches</span><span class="i18n-uk" hidden>Сегментація кампаній і тестування підходів</span></li>
+          <li><span class="i18n-en">Weekly &amp; monthly reporting (conversions, CPA, CTR)</span><span class="i18n-uk" hidden>Щотижнева та щомісячна звітність (конверсії, CPA, CTR)</span></li>
+        </ul>
+      </div>
+
+      <div class="price-card reveal">
+        <div class="band"><span class="i18n-en">Ad budget $3,000 – $12,000/mo</span><span class="i18n-uk" hidden>Рекламний бюджет $3,000 – $12,000/міс</span></div>
+        <div class="price-box">
+          <div class="amount">$1,200</div>
+          <div class="per"><span class="i18n-en">per channel / month</span><span class="i18n-uk" hidden>за канал / місяць</span></div>
+        </div>
+        <div class="includes-label"><span class="i18n-en">EVERYTHING ABOVE, PLUS</span><span class="i18n-uk" hidden>УСЕ ВИЩЕ, А ТАКОЖ</span></div>
+        <ul class="price-list">
+          <li class="carried"><span class="i18n-en">Audits, Pixel/BM setup &amp; targeting basics</span><span class="i18n-uk" hidden>Аудит, налаштування Pixel/BM і базовий таргетинг</span></li>
+          <li class="carried"><span class="i18n-en">Campaign segmentation &amp; reporting</span><span class="i18n-uk" hidden>Сегментація кампаній і звітність</span></li>
+          <li><span class="i18n-en">Strategy with a description of every step</span><span class="i18n-uk" hidden>Стратегія з описом кожного кроку</span></li>
+          <li><span class="i18n-en">Retargeting based on prior engagement</span><span class="i18n-uk" hidden>Ретаргетинг на основі попередньої взаємодії</span></li>
+          <li><span class="i18n-en">Image ads, video/UGC creative</span><span class="i18n-uk" hidden>Графічні оголошення, відео/UGC-креатив</span></li>
+          <li><span class="i18n-en">Creative &amp; copy development from client materials</span><span class="i18n-uk" hidden>Розробка креативів і текстів з матеріалів клієнта</span></li>
+          <li><span class="i18n-en">ROAS &amp; ROI added to reporting</span><span class="i18n-uk" hidden>ROAS і ROI у звітності</span></li>
+        </ul>
+      </div>
+
+      <div class="price-card reveal">
+        <div class="band"><span class="i18n-en">Ad budget $12,000/mo and up</span><span class="i18n-uk" hidden>Рекламний бюджет від $12,000/міс</span></div>
+        <div class="price-box">
+          <div class="amount">$1,200 + 5%</div>
+          <div class="per"><span class="i18n-en">of budget, per channel / month</span><span class="i18n-uk" hidden>від бюджету, за канал / місяць</span></div>
+        </div>
+        <div class="includes-label"><span class="i18n-en">EVERYTHING ABOVE, PLUS</span><span class="i18n-uk" hidden>УСЕ ВИЩЕ, А ТАКОЖ</span></div>
+        <ul class="price-list">
+          <li class="carried"><span class="i18n-en">Full strategy, retargeting &amp; creative production</span><span class="i18n-uk" hidden>Повна стратегія, ретаргетинг і виробництво креативів</span></li>
+          <li class="carried"><span class="i18n-en">ROAS/ROI reporting</span><span class="i18n-uk" hidden>Звітність по ROAS/ROI</span></li>
+          <li><span class="i18n-en">References or full creative development upfront</span><span class="i18n-uk" hidden>Референси або повна розробка креативів "з нуля"</span></li>
+          <li><span class="i18n-en">Lookalike audiences based on current customers</span><span class="i18n-uk" hidden>Lookalike-аудиторії на основі поточних клієнтів</span></li>
+          <li><span class="i18n-en">Budget optimization via Meta Advantage+</span><span class="i18n-uk" hidden>Оптимізація бюджету через Meta Advantage+</span></li>
+          <li><span class="i18n-en">Catalog (dynamic retargeting) &amp; animated ads</span><span class="i18n-uk" hidden>Каталожна реклама (динамічний ретаргетинг) і анімовані оголошення</span></li>
+          <li><span class="i18n-en">Continuous scaling — new ideas and tests every month</span><span class="i18n-uk" hidden>Постійне масштабування — нові ідеї та тести щомісяця</span></li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ======================= TIKTOK ADS ======================= -->
+<section class="price-category">
+  <div class="wrap">
+    <div class="price-cat-head">
+      <h2 class="reveal">TikTok Ads</h2>
+      <span class="tag tiktok">Spark Ads · Shop</span>
+    </div>
+    <div class="price-grid">
+
+      <div class="price-card reveal">
+        <div class="band"><span class="i18n-en">Ad budget up to $3,000/mo</span><span class="i18n-uk" hidden>Рекламний бюджет до $3,000/міс</span></div>
+        <div class="price-box">
+          <div class="amount">$1,100</div>
+          <div class="per"><span class="i18n-en">per channel / month</span><span class="i18n-uk" hidden>за канал / місяць</span></div>
+        </div>
+        <div class="includes-label"><span class="i18n-en">WHAT'S INCLUDED</span><span class="i18n-uk" hidden>ЩО ВХОДИТЬ</span></div>
+        <ul class="price-list">
+          <li><span class="i18n-en">Niche, product &amp; competitive-advantage research</span><span class="i18n-uk" hidden>Дослідження ніші, продукту та конкурентних переваг</span></li>
+          <li><span class="i18n-en">TikTok Pixel &amp; Business Center setup</span><span class="i18n-uk" hidden>Налаштування TikTok Pixel і Business Center</span></li>
+          <li><span class="i18n-en">Videos adapted to trends</span><span class="i18n-uk" hidden>Відео, адаптовані під тренди</span></li>
+          <li><span class="i18n-en">Multiple ad variants to test hypotheses</span><span class="i18n-uk" hidden>Кілька варіантів оголошень для перевірки гіпотез</span></li>
+          <li><span class="i18n-en">Monitoring key metrics (views, clicks, cost)</span><span class="i18n-uk" hidden>Моніторинг ключових метрик (перегляди, кліки, вартість)</span></li>
+        </ul>
+      </div>
+
+      <div class="price-card reveal">
+        <div class="band"><span class="i18n-en">Ad budget $3,000 – $12,000/mo</span><span class="i18n-uk" hidden>Рекламний бюджет $3,000 – $12,000/міс</span></div>
+        <div class="price-box">
+          <div class="amount">$1,200</div>
+          <div class="per"><span class="i18n-en">per channel / month</span><span class="i18n-uk" hidden>за канал / місяць</span></div>
+        </div>
+        <div class="includes-label"><span class="i18n-en">EVERYTHING ABOVE, PLUS</span><span class="i18n-uk" hidden>УСЕ ВИЩЕ, А ТАКОЖ</span></div>
+        <ul class="price-list">
+          <li class="carried"><span class="i18n-en">Research, Pixel setup &amp; trend-based video</span><span class="i18n-uk" hidden>Дослідження, налаштування Pixel і відео під тренди</span></li>
+          <li class="carried"><span class="i18n-en">Multiple variants &amp; metric monitoring</span><span class="i18n-uk" hidden>Кілька варіантів і моніторинг метрик</span></li>
+          <li><span class="i18n-en">Audience analysis (interests, behavior, trends)</span><span class="i18n-uk" hidden>Аналіз аудиторії (інтереси, поведінка, тренди)</span></li>
+          <li><span class="i18n-en">Google Analytics integration</span><span class="i18n-uk" hidden>Інтеграція з Google Analytics</span></li>
+          <li><span class="i18n-en">Trending audio &amp; effects</span><span class="i18n-uk" hidden>Трендове аудіо та ефекти</span></li>
+          <li><span class="i18n-en">Adjustments based on analytics</span><span class="i18n-uk" hidden>Коригування на основі аналітики</span></li>
+          <li><span class="i18n-en">Detailed reporting: ROI, engagement, creative performance</span><span class="i18n-uk" hidden>Детальна звітність: ROI, залученість, ефективність креативів</span></li>
+        </ul>
+      </div>
+
+      <div class="price-card reveal">
+        <div class="band"><span class="i18n-en">Ad budget $12,000/mo and up</span><span class="i18n-uk" hidden>Рекламний бюджет від $12,000/міс</span></div>
+        <div class="price-box">
+          <div class="amount">$1,200 + 5%</div>
+          <div class="per"><span class="i18n-en">of budget, per channel / month</span><span class="i18n-uk" hidden>від бюджету, за канал / місяць</span></div>
+        </div>
+        <div class="includes-label"><span class="i18n-en">EVERYTHING ABOVE, PLUS</span><span class="i18n-uk" hidden>УСЕ ВИЩЕ, А ТАКОЖ</span></div>
+        <ul class="price-list">
+          <li class="carried"><span class="i18n-en">Full audience &amp; analytics setup</span><span class="i18n-uk" hidden>Повне налаштування аудиторій та аналітики</span></li>
+          <li class="carried"><span class="i18n-en">Detailed ROI &amp; creative reporting</span><span class="i18n-uk" hidden>Детальна звітність по ROI і креативах</span></li>
+          <li><span class="i18n-en">TikTok Shop setup (if selling on-platform)</span><span class="i18n-uk" hidden>Налаштування TikTok Shop (якщо продажі прямо на платформі)</span></li>
+          <li><span class="i18n-en">Testing every format: Shop ads, video, UGC, animated</span><span class="i18n-uk" hidden>Тестування всіх форматів: Shop ads, відео, UGC, анімація</span></li>
+          <li><span class="i18n-en">Scaling winning approaches, regular new ideas</span><span class="i18n-uk" hidden>Масштабування вдалих підходів, регулярні нові ідеї</span></li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ======================= SEO ======================= -->
+<section class="price-category">
+  <div class="wrap">
+    <div class="price-cat-head">
+      <h2 class="reveal">SEO</h2>
+      <span class="tag seo"><span class="i18n-en">Technical · Content · Links</span><span class="i18n-uk" hidden>Технічне · Контент · Посилання</span></span>
+    </div>
+    <div class="price-grid">
+
+      <div class="price-card reveal">
+        <div class="band"><span class="i18n-en">Ad budget up to $3,000/mo</span><span class="i18n-uk" hidden>Рекламний бюджет до $3,000/міс</span></div>
+        <div class="price-box">
+          <div class="amount">$1,100</div>
+          <div class="per"><span class="i18n-en">per channel / month</span><span class="i18n-uk" hidden>за канал / місяць</span></div>
+        </div>
+        <div class="includes-label"><span class="i18n-en">WHAT'S INCLUDED</span><span class="i18n-uk" hidden>ЩО ВХОДИТЬ</span></div>
+        <ul class="price-list">
+          <li><span class="i18n-en">Website analysis (current state, opportunities)</span><span class="i18n-uk" hidden>Аналіз сайту (поточний стан, можливості)</span></li>
+          <li><span class="i18n-en">Technical audit (speed, search-engine compliance)</span><span class="i18n-uk" hidden>Технічний аудит (швидкість, відповідність вимогам пошукових систем)</span></li>
+          <li><span class="i18n-en">Fixing indexing errors</span><span class="i18n-uk" hidden>Виправлення помилок індексації</span></li>
+          <li><span class="i18n-en">Internal linking</span><span class="i18n-uk" hidden>Внутрішня перелінковка</span></li>
+          <li><span class="i18n-en">Weekly status updates</span><span class="i18n-uk" hidden>Щотижневі статус-звіти</span></li>
+        </ul>
+      </div>
+
+      <div class="price-card reveal">
+        <div class="band"><span class="i18n-en">Ad budget $3,000 – $12,000/mo</span><span class="i18n-uk" hidden>Рекламний бюджет $3,000 – $12,000/міс</span></div>
+        <div class="price-box">
+          <div class="amount">$1,200</div>
+          <div class="per"><span class="i18n-en">per channel / month</span><span class="i18n-uk" hidden>за канал / місяць</span></div>
+        </div>
+        <div class="includes-label"><span class="i18n-en">EVERYTHING ABOVE, PLUS</span><span class="i18n-uk" hidden>УСЕ ВИЩЕ, А ТАКОЖ</span></div>
+        <ul class="price-list">
+          <li class="carried"><span class="i18n-en">Website &amp; technical audit, indexing fixes</span><span class="i18n-uk" hidden>Аналіз сайту, технічний аудит, виправлення індексації</span></li>
+          <li class="carried"><span class="i18n-en">Internal linking &amp; status updates</span><span class="i18n-uk" hidden>Внутрішня перелінковка та статус-звіти</span></li>
+          <li><span class="i18n-en">Competitor &amp; market research</span><span class="i18n-uk" hidden>Аналіз конкурентів і ринку</span></li>
+          <li><span class="i18n-en">Semantic core (keyword set) building</span><span class="i18n-uk" hidden>Побудова семантичного ядра</span></li>
+          <li><span class="i18n-en">Meta tags for CTR</span><span class="i18n-uk" hidden>Мета-теги для підвищення CTR</span></li>
+          <li><span class="i18n-en">External link strategy, safe methods only</span><span class="i18n-uk" hidden>Стратегія зовнішніх посилань, лише безпечні методи</span></li>
+          <li><span class="i18n-en">Monthly report: rankings, clicks, impressions</span><span class="i18n-uk" hidden>Щомісячний звіт: позиції, кліки, показники</span></li>
+        </ul>
+      </div>
+
+      <div class="price-card reveal">
+        <div class="band"><span class="i18n-en">Ad budget $12,000/mo and up</span><span class="i18n-uk" hidden>Рекламний бюджет від $12,000/міс</span></div>
+        <div class="price-box">
+          <div class="amount">$1,200 + 5%</div>
+          <div class="per"><span class="i18n-en">of budget, per channel / month</span><span class="i18n-uk" hidden>від бюджету, за канал / місяць</span></div>
+        </div>
+        <div class="includes-label"><span class="i18n-en">EVERYTHING ABOVE, PLUS</span><span class="i18n-uk" hidden>УСЕ ВИЩЕ, А ТАКОЖ</span></div>
+        <ul class="price-list">
+          <li class="carried"><span class="i18n-en">Semantic core, meta tags &amp; link strategy</span><span class="i18n-uk" hidden>Семантичне ядро, мета-теги і стратегія посилань</span></li>
+          <li class="carried"><span class="i18n-en">Monthly ranking &amp; traffic reporting</span><span class="i18n-uk" hidden>Щомісячна звітність по позиціях і трафіку</span></li>
+          <li><span class="i18n-en">Full work plan with stages &amp; goals</span><span class="i18n-uk" hidden>Повний план робіт з етапами та цілями</span></li>
+          <li><span class="i18n-en">Site structure optimization, new/edited pages</span><span class="i18n-uk" hidden>Оптимізація структури сайту, нові/оновлені сторінки</span></li>
+          <li><span class="i18n-en">Content improvements for users &amp; search engines</span><span class="i18n-uk" hidden>Покращення контенту для users та пошукових систем</span></li>
+          <li><span class="i18n-en">Budget &amp; placed-links report</span><span class="i18n-uk" hidden>Звіт по бюджету та розміщених посиланнях</span></li>
+          <li><span class="i18n-en">Content/UX consulting, syncing SEO with other channels</span><span class="i18n-uk" hidden>Консультації з контенту/UX, синхронізація SEO з іншими каналами</span></li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="closing">
+  <div class="wrap">
+    <div class="eyebrow reveal" style="justify-content:center;"><span class="i18n-en">NOT SURE WHICH TIER?</span><span class="i18n-uk" hidden>НЕ ЗНАЄТЕ, ЯКИЙ ПАКЕТ ОБРАТИ?</span></div>
+    <h2 class="reveal"><span class="i18n-en">Send your current numbers, we'll tell you what fits.</span><span class="i18n-uk" hidden>Надішліть ваші поточні цифри — підкажемо, що підійде.</span></h2>
+    <p class="reveal"><span class="i18n-en">No pitch deck required — just the account and the goal.</span><span class="i18n-uk" hidden>Презентація не потрібна — лише акаунт і мета.</span></p>
+    <a class="cta-btn reveal" href="mailto:hello@monarchi.agency"><span class="i18n-en">Start with an audit →</span><span class="i18n-uk" hidden>Почати з аудиту →</span></a>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="wrap" style="display:flex; justify-content:space-between; width:100%; flex-wrap:wrap; gap:10px;">
+    <span><span class="i18n-en">© MON'ARCHI — PERFORMANCE MARKETING AGENCY</span><span class="i18n-uk" hidden>© MON'ARCHI — PERFORMANCE MARKETING АГЕНЦІЯ</span></span>
+    <a class="back-link" href="index.html"><span class="i18n-en">← BACK TO PORTFOLIO</span><span class="i18n-uk" hidden>← НАЗАД ДО ПОРТФОЛІО</span></a>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

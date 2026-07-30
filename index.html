@@ -1,586 +1,171 @@
 <!DOCTYPE html>
-<html lang="uk">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Weekly Report Studio</title>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
-<style>
-*{box-sizing:border-box;margin:0;padding:0;}
-body{font-family:"Montserrat",sans-serif;background:#1A0D2B;color:#fff;height:100vh;display:flex;overflow:hidden;}
-.sidebar{width:310px;min-width:310px;background:#120920;border-right:1px solid rgba(255,255,255,0.07);display:flex;flex-direction:column;overflow:hidden;}
-.sb-hdr{padding:12px 15px;border-bottom:1px solid rgba(255,255,255,0.07);display:flex;align-items:center;gap:9px;flex-shrink:0;}
-.sb-hdr img{width:26px;height:26px;border-radius:5px;object-fit:cover;}
-.sb-hdr h1{font-family:"DM Mono",monospace;font-size:0.68rem;color:#E0D4F0;}
-.sb-hdr span{font-size:0.56rem;color:rgba(255,255,255,0.3);font-family:"DM Mono",monospace;margin-left:auto;}
-.sb-body{overflow-y:auto;flex:1;padding:11px 13px;}
-.sb-body::-webkit-scrollbar{width:3px;}
-.sb-body::-webkit-scrollbar-thumb{background:rgba(255,255,255,0.1);border-radius:2px;}
-.s-sec{margin-bottom:13px;}
-.s-ttl{font-size:0.56rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:rgba(255,255,255,0.28);margin-bottom:6px;display:flex;align-items:center;gap:5px;}
-.s-ttl::after{content:"";flex:1;height:1px;background:rgba(255,255,255,0.07);}
-.s-ttl.mb{color:#B07EFF;}.s-ttl.ol{color:#9B59B6;}.s-ttl.gm{color:#C39BD3;}.s-ttl.li{color:#3B9EEB;}
-.sf{display:flex;flex-direction:column;gap:2px;margin-bottom:5px;}
-.sf label{font-size:0.57rem;font-weight:500;color:rgba(255,255,255,0.32);}
-.sf input,.sf textarea,.sf select{font-family:"DM Mono",monospace;font-size:0.72rem;padding:4px 6px;border:1px solid rgba(255,255,255,0.08);border-radius:4px;background:rgba(255,255,255,0.04);color:#fff;outline:none;width:100%;transition:border-color 0.15s;}
-.sf input:focus,.sf textarea:focus,.sf select:focus{border-color:#6B2FA0;}
-.sf input::placeholder,.sf textarea::placeholder{color:rgba(255,255,255,0.16);}
-.sf input[readonly]{opacity:0.55;cursor:default;}
-.sf textarea{resize:none;min-height:48px;overflow:hidden;font-family:"Montserrat",sans-serif;font-size:0.7rem;line-height:1.5;}
-.sf select{appearance:none;-webkit-appearance:none;cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 10 10'%3E%3Cpath fill='rgba(255,255,255,0.4)' d='M5 7L1 3h10z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 6px center;padding-right:20px;background-color:rgba(255,255,255,0.04);}
-.sf select option{background:#1A0D2B;color:#fff;}
-.g2{display:grid;grid-template-columns:1fr 1fr;gap:4px;}
-.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;}
-.g4ol{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:6px;}
-.crow{display:flex;align-items:center;gap:8px;margin-bottom:5px;}
-.clbl{font-size:0.57rem;font-weight:500;color:rgba(255,255,255,0.4);min-width:100px;flex-shrink:0;}
-.cfields{display:grid;grid-template-columns:1fr 1fr;gap:4px;flex:1;}
-.sb-ftr{padding:9px 12px;border-top:1px solid rgba(255,255,255,0.07);display:flex;gap:5px;flex-shrink:0;flex-wrap:wrap;}
-.btn{font-family:"Montserrat",sans-serif;font-weight:600;font-size:0.64rem;padding:5px 10px;border-radius:5px;cursor:pointer;border:none;}
-.btn-p{background:#6B2FA0;color:#fff;}.btn-p:hover{background:#8B3FD0;}
-.btn-g{background:rgba(255,255,255,0.07);color:rgba(255,255,255,0.7);}.btn-g:hover{background:rgba(255,255,255,0.12);}
-.slide-nav{display:flex;align-items:center;gap:5px;padding:8px 14px;border-bottom:1px solid rgba(255,255,255,0.07);background:#120920;flex-shrink:0;}
-.snb{width:22px;height:22px;border-radius:4px;border:1px solid rgba(255,255,255,0.08);background:transparent;color:rgba(255,255,255,0.4);cursor:pointer;font-size:0.8rem;display:flex;align-items:center;justify-content:center;}
-.snb:hover{background:rgba(255,255,255,0.07);color:#fff;}
-.sdots{display:flex;gap:4px;}.sdot{width:16px;height:3px;border-radius:2px;background:rgba(255,255,255,0.12);cursor:pointer;transition:all 0.15s;}.sdot.active{background:#B07EFF;}
-.slbl{font-family:"DM Mono",monospace;font-size:0.58rem;color:rgba(255,255,255,0.3);margin-left:6px;}
-.preview-area{flex:1;display:flex;flex-direction:column;overflow:hidden;background:#0F0820;}
-.preview-wrap{flex:1;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:14px;}
-.slide{width:880px;height:495px;position:relative;border-radius:10px;overflow:hidden;box-shadow:0 20px 70px rgba(0,0,0,0.6);flex-shrink:0;}
-.sd{background:linear-gradient(135deg,#1A0D2B 0%,#2D1052 100%);}
-.sp{background:linear-gradient(135deg,#2D1052 0%,#3D1570 100%);}
-.sa{background:linear-gradient(135deg,#3D1152 0%,#5A1A78 100%);}
-.slide::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,0.02) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.02) 1px,transparent 1px);background-size:40px 40px;}
-.sc-dec{position:absolute;top:0;right:0;width:250px;height:250px;background:radial-gradient(circle at 100% 0%,rgba(177,100,255,0.14) 0%,transparent 70%);}
-.scb-dec{position:absolute;bottom:0;left:0;width:160px;height:160px;background:radial-gradient(circle at 0% 100%,rgba(107,47,160,0.1) 0%,transparent 70%);}
-.si{position:relative;z-index:2;padding:30px 38px;height:100%;display:flex;flex-direction:column;overflow:hidden;}
-.stag{font-family:"DM Mono",monospace;font-size:0.55rem;letter-spacing:0.12em;text-transform:uppercase;color:rgba(255,255,255,0.28);margin-bottom:3px;}
-.stitle{font-size:1.3rem;font-weight:700;color:#fff;letter-spacing:-0.02em;margin-bottom:12px;line-height:1.2;}
-.slogo{position:absolute;top:20px;right:30px;display:flex;align-items:center;gap:6px;opacity:0.45;}
-.slogo img{width:18px;height:18px;border-radius:3px;object-fit:cover;}
-.slogo span{font-family:"DM Mono",monospace;font-size:0.54rem;color:rgba(255,255,255,0.5);}
-.kg{display:grid;gap:6px;}.kg2{grid-template-columns:repeat(2,1fr);}.kg3{grid-template-columns:repeat(3,1fr);}.kg4{grid-template-columns:repeat(4,1fr);}.kg5{grid-template-columns:repeat(5,1fr);}.kg6{grid-template-columns:repeat(6,1fr);}.kg7{grid-template-columns:repeat(7,1fr);}
-.kpi{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.07);border-radius:7px;padding:9px 12px;display:flex;flex-direction:column;}
-.kpi.big{background:rgba(107,47,160,0.18);border:1px solid rgba(177,100,255,0.18);}
-.kl{font-size:0.48rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:rgba(255,255,255,0.28);margin-bottom:4px;}
-.kv{font-family:"DM Mono",monospace;font-size:1.1rem;font-weight:500;color:#fff;line-height:1;}
-.kpi.big .kv{font-size:1.45rem;}
-.ks{font-size:0.54rem;color:rgba(255,255,255,0.28);margin-top:2px;font-family:"DM Mono",monospace;}
-.kb{display:inline-block;font-size:0.52rem;font-family:"DM Mono",monospace;padding:1px 4px;border-radius:3px;margin-top:3px;}
-.ok{background:rgba(26,122,74,0.22);color:#4AE08A;}.warn{background:rgba(180,83,9,0.22);color:#FCD34D;}.bad{background:rgba(192,57,43,0.22);color:#FC8181;}
-.c2{display:grid;grid-template-columns:1fr 1fr;gap:14px;flex:1;min-height:0;}
-.sch{flex:1;position:relative;min-height:0;}
-.frow{display:flex;gap:7px;margin-bottom:7px;}
-.fc{flex:1;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.07);border-radius:7px;padding:11px 13px;}
-.fc.hl{background:rgba(107,47,160,0.25);border-color:rgba(177,100,255,0.25);}.fc.pr{background:rgba(26,122,74,0.22);border-color:rgba(74,224,138,0.2);}.fc.pr .fv{color:#4AE08A;}
-.fl{font-size:0.48rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:rgba(255,255,255,0.28);margin-bottom:4px;}
-.fv{font-family:"DM Mono",monospace;font-size:1.2rem;font-weight:500;color:#fff;}
-.tb{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);border-radius:6px;padding:9px 12px;margin-bottom:6px;}
-.tl{font-size:0.48rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:rgba(255,255,255,0.26);margin-bottom:4px;}
-.tt{font-size:0.68rem;color:rgba(255,255,255,0.62);line-height:1.58;word-break:break-word;}
-.shd{display:flex;align-items:center;gap:6px;margin-bottom:9px;}
-.shd-dot{width:6px;height:6px;border-radius:50%;background:#B07EFF;flex-shrink:0;}
-.shd-name{font-size:0.56rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:#B07EFF;}
-.shd-line{flex:1;height:1px;background:rgba(255,255,255,0.07);}
-.cov-ti{font-size:2.5rem;font-weight:700;color:#fff;letter-spacing:-0.03em;line-height:1;margin-bottom:5px;}
-.cov-ti span{color:#B07EFF;}
-.cov-mo{font-family:"DM Mono",monospace;font-size:0.62rem;color:rgba(255,255,255,0.32);letter-spacing:0.15em;text-transform:uppercase;margin-bottom:7px;}
-.cov-d{font-size:0.7rem;color:rgba(255,255,255,0.38);margin-bottom:22px;}
-.csv{font-family:"DM Mono",monospace;font-size:1.35rem;font-weight:500;color:#fff;}
-.csl{font-size:0.5rem;color:rgba(255,255,255,0.28);text-transform:uppercase;letter-spacing:0.07em;margin-top:2px;}
-.cov-stats{display:flex;gap:24px;}
-@media print{
-  @page{size:280mm 157.5mm;margin:0;}
-  html,body{margin:0;padding:0;background:#1A0D2B!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
-  .sidebar,.slide-nav,.sb-ftr{display:none!important;}
-  .preview-area{display:block!important;width:280mm!important;overflow:visible!important;}
-  .preview-wrap{display:block!important;padding:0!important;margin:0!important;overflow:visible!important;}
-  #sc{display:block!important;}
-  .slide{width:280mm!important;height:157.5mm!important;border-radius:0!important;box-shadow:none!important;page-break-after:always!important;break-after:page!important;display:block!important;margin:0!important;overflow:hidden!important;}
-  .slide:last-child{page-break-after:avoid!important;break-after:avoid!important;}
-  .slide,.slide *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important;}
-  .si{padding:22px 32px!important;}
-  .stitle{font-size:1.1rem!important;margin-bottom:10px!important;}
-}
-</style>
+<title>Mon'Archi Portfolio — Case Studies</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
-<div class="sidebar">
-  <div class="sb-hdr">
-    <img src="data:image/jpeg;base64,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" alt="logo">
-    <h1>Weekly Report Studio</h1>
-    <span id="sd"></span>
-  </div>
-  <div class="sb-body">
-    <div class="s-sec">
-      <div class="s-ttl">Період</div>
-      <div class="g3">
-        <div class="sf"><label>Місяць</label>
-          <select id="sel-month" onchange="render()">
-            <option value="">—</option>
-            <option>Січень</option><option>Лютий</option><option>Березень</option>
-            <option>Квітень</option><option>Травень</option><option>Червень</option>
-            <option>Липень</option><option>Серпень</option><option>Вересень</option>
-            <option>Жовтень</option><option>Листопад</option><option>Грудень</option>
-          </select>
-        </div>
-        <div class="sf"><label>Тиждень</label>
-          <select id="sel-week" onchange="render()">
-            <option value="">—</option>
-            <option>Тиждень 1</option><option>Тиждень 2</option><option>Тиждень 3</option>
-            <option>Тиждень 4</option><option>Тиждень 5</option>
-          </select>
-        </div>
-        <div class="sf"><label>Менеджер</label><input type="text" id="manager" placeholder="Ім'я" oninput="render()"></div>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand-mark" href="index.html">
+      <img src="assets/logo.svg" alt="Mon'Archi">
+    </a>
+    <nav class="site-nav">
+      <a href="index.html"><span class="i18n-en">Portfolio</span><span class="i18n-uk" hidden>Портфоліо</span></a>
+      <a href="about.html"><span class="i18n-en">About</span><span class="i18n-uk" hidden>Про нас</span></a>
+      <a href="pricing.html"><span class="i18n-en">Pricing</span><span class="i18n-uk" hidden>Ціни</span></a>
+    </nav>
+    <div style="display:flex; align-items:center; gap:18px;">
+      <div class="lang-switch">
+        <button class="lang-btn active" data-lang="en">EN</button>
+        <button class="lang-btn" data-lang="uk">UA</button>
       </div>
-    </div>
-    <div class="s-sec">
-      <div class="s-ttl">План</div>
-      <div class="s-ttl mb" style="margin-top:2px">Manual Bidding</div>
-      <div class="g2">
-        <div class="sf"><label>Cover Letters</label><input type="number" id="pp_mb_cl" placeholder="0" oninput="render()"></div>
-        <div class="sf"><label>Answers</label><input type="number" id="pp_mb_a" placeholder="0" oninput="render()"></div>
-        <div class="sf"><label>Calls</label><input type="number" id="pp_mb_c" placeholder="0" oninput="render()"></div>
-        <div class="sf"><label>Qual.Leads</label><input type="number" id="pp_mb_ql" placeholder="0" oninput="render()"></div>
-        <div class="sf"><label>Contracts</label><input type="number" id="pp_mb_co" placeholder="0" oninput="render()"></div>
-      </div>
-      <div class="s-ttl gm" style="margin-top:4px">GetMany</div>
-      <div class="g2">
-        <div class="sf"><label>Cover Letters</label><input type="number" id="pp_gm_cl" placeholder="0" oninput="render()"></div>
-        <div class="sf"><label>Answers</label><input type="number" id="pp_gm_a" placeholder="0" oninput="render()"></div>
-        <div class="sf"><label>Calls</label><input type="number" id="pp_gm_c" placeholder="0" oninput="render()"></div>
-        <div class="sf"><label>Qual.Leads</label><input type="number" id="pp_gm_ql" placeholder="0" oninput="render()"></div>
-        <div class="sf"><label>Contracts</label><input type="number" id="pp_gm_co" placeholder="0" oninput="render()"></div>
-      </div>
-    </div>
-    <div class="s-sec">
-      <div class="s-ttl">Виконано</div>
-      <div class="s-ttl mb" style="margin-top:2px">Manual Bidding</div>
-      <div class="g2">
-        <div class="sf"><label>Cover Letters</label><input type="number" id="mb_cl" placeholder="0" oninput="render()"></div>
-        <div class="sf"><label>Viewed</label><input type="number" id="mb_v" placeholder="0" oninput="render()"></div>
-        <div class="sf"><label>Answers</label><input type="number" id="mb_a" placeholder="0" oninput="render()"></div>
-        <div class="sf"><label>Calls</label><input type="number" id="mb_c" placeholder="0" oninput="render()"></div>
-        <div class="sf"><label>Qual.Leads</label><input type="number" id="mb_ql" placeholder="0" oninput="render()"></div>
-        <div class="sf"><label>Contracts</label><input type="number" id="mb_co" placeholder="0" oninput="render()"></div>
-        <div class="sf"><label>Income $</label><input type="number" id="mb_income" placeholder="0" oninput="render()"></div>
-        <div class="sf"><label>Boosted Prop</label><input type="number" id="mb_bp" placeholder="0" oninput="render()"></div>
-        <div class="sf"><label>Boosted Ans</label><input type="number" id="mb_ba" placeholder="0" oninput="render()"></div>
-      </div>
-      <div class="s-ttl ol" style="margin-top:4px">Organic Leads</div>
-      <div class="g4ol">
-        <div><div style="font-size:0.54rem;font-weight:600;color:rgba(155,89,182,0.8);text-transform:uppercase;letter-spacing:0.04em;margin-bottom:3px;">Invites</div><div class="sf"><label>Кіл-ть</label><input type="number" id="ol_inv" placeholder="0" oninput="render()"></div><div class="sf"><label>Calls</label><input type="number" id="ol_inv_c" placeholder="0" oninput="render()"></div><div class="sf"><label>QL</label><input type="number" id="ol_inv_ql" placeholder="0" oninput="render()"></div><div class="sf"><label>Contr</label><input type="number" id="ol_inv_co" placeholder="0" oninput="render()"></div></div><div><div style="font-size:0.54rem;font-weight:600;color:rgba(155,89,182,0.8);text-transform:uppercase;letter-spacing:0.04em;margin-bottom:3px;">DM</div><div class="sf"><label>Кіл-ть</label><input type="number" id="ol_dm" placeholder="0" oninput="render()"></div><div class="sf"><label>Calls</label><input type="number" id="ol_dm_c" placeholder="0" oninput="render()"></div><div class="sf"><label>QL</label><input type="number" id="ol_dm_ql" placeholder="0" oninput="render()"></div><div class="sf"><label>Contr</label><input type="number" id="ol_dm_co" placeholder="0" oninput="render()"></div></div><div><div style="font-size:0.54rem;font-weight:600;color:rgba(155,89,182,0.8);text-transform:uppercase;letter-spacing:0.04em;margin-bottom:3px;">PC</div><div class="sf"><label>Кіл-ть</label><input type="number" id="ol_pc" placeholder="0" oninput="render()"></div><div class="sf"><label>Calls</label><input type="number" id="ol_pc_c" placeholder="0" oninput="render()"></div><div class="sf"><label>QL</label><input type="number" id="ol_pc_ql" placeholder="0" oninput="render()"></div><div class="sf"><label>Contr</label><input type="number" id="ol_pc_co" placeholder="0" oninput="render()"></div></div><div><div style="font-size:0.54rem;font-weight:600;color:rgba(155,89,182,0.8);text-transform:uppercase;letter-spacing:0.04em;margin-bottom:3px;">Consult</div><div class="sf"><label>Кіл-ть</label><input type="number" id="ol_con" placeholder="0" oninput="render()"></div><div class="sf"><label>Calls</label><input type="number" id="ol_con_c" placeholder="0" oninput="render()"></div><div class="sf"><label>QL</label><input type="number" id="ol_con_ql" placeholder="0" oninput="render()"></div><div class="sf"><label>Contr</label><input type="number" id="ol_con_co" placeholder="0" oninput="render()"></div></div>
-      </div>
-      <div class="g2" style="margin-top:4px">
-        <div class="sf"><label>OL Income $</label><input type="number" id="ol_income" placeholder="0" oninput="render()"></div>
-      </div>
-      <div class="s-ttl gm" style="margin-top:4px">GetMany</div>
-      <div class="g2">
-        <div class="sf"><label>Cover Letters</label><input type="number" id="gm_cl" placeholder="0" oninput="render()"></div>
-        <div class="sf"><label>Viewed</label><input type="number" id="gm_v" placeholder="0" oninput="render()"></div>
-        <div class="sf"><label>Answers</label><input type="number" id="gm_a" placeholder="0" oninput="render()"></div>
-        <div class="sf"><label>Calls</label><input type="number" id="gm_c" placeholder="0" oninput="render()"></div>
-        <div class="sf"><label>Qual.Leads</label><input type="number" id="gm_ql" placeholder="0" oninput="render()"></div>
-        <div class="sf"><label>Contracts</label><input type="number" id="gm_co" placeholder="0" oninput="render()"></div>
-        <div class="sf"><label>Income $</label><input type="number" id="gm_income" placeholder="0" oninput="render()"></div>
-        <div class="sf"><label>Boosted Prop</label><input type="number" id="gm_bp" placeholder="0" oninput="render()"></div>
-        <div class="sf"><label>Boosted Ans</label><input type="number" id="gm_ba" placeholder="0" oninput="render()"></div>
-      </div>
-      <div class="s-ttl li" style="margin-top:4px">LinkedIn</div>
-      <div class="g2">
-        <div class="sf"><label>Leads</label><input type="number" id="li_leads" placeholder="0" oninput="render()"></div>
-        <div class="sf"><label>Answers</label><input type="number" id="li_answers" placeholder="0" oninput="render()"></div>
-        <div class="sf"><label>Calls</label><input type="number" id="li_calls" placeholder="0" oninput="render()"></div>
-        <div class="sf"><label>Contracts</label><input type="number" id="li_contracts" placeholder="0" oninput="render()"></div>
-        <div class="sf"><label>Income $</label><input type="number" id="li_income" placeholder="0" oninput="render()"></div>
-      </div>
-    </div>
-    <div class="s-sec">
-      <div class="s-ttl">Витрати</div>
-      <div class="s-ttl mb" style="margin-top:2px">Manual Bidding</div>
-      <div class="crow"><div class="clbl">CL Connects</div><div class="cfields"><div class="sf"><label>Conn</label><input type="number" id="mb_c_cl_n" placeholder="0" oninput="calcCosts()"></div><div class="sf"><label>$</label><input type="text" id="mb_c_cl_d" readonly></div></div></div><div class="crow"><div class="clbl">Boosted</div><div class="cfields"><div class="sf"><label>Conn</label><input type="number" id="mb_c_boost_n" placeholder="0" oninput="calcCosts()"></div><div class="sf"><label>$</label><input type="text" id="mb_c_boost_d" readonly></div></div></div><div class="crow"><div class="clbl">Availability</div><div class="cfields"><div class="sf"><label>Conn</label><input type="number" id="mb_c_badge_n" placeholder="0" oninput="calcCosts()"></div><div class="sf"><label>$</label><input type="text" id="mb_c_badge_d" readonly></div></div></div><div class="crow"><div class="clbl">Boost Prof</div><div class="cfields"><div class="sf"><label>Conn</label><input type="number" id="mb_c_profile_n" placeholder="0" oninput="calcCosts()"></div><div class="sf"><label>$</label><input type="text" id="mb_c_profile_d" readonly></div></div></div><div class="crow"><div class="clbl">Return</div><div class="cfields"><div class="sf"><label>Conn</label><input type="number" id="mb_c_ret_n" placeholder="0" oninput="calcCosts()"></div><div class="sf"><label>$</label><input type="text" id="mb_c_ret_d" readonly></div></div></div><div class="crow"><div class="clbl">Additional</div><div class="cfields"><div class="sf"><label>Conn</label><input type="number" id="mb_c_extra_n" placeholder="0" oninput="calcCosts()"></div><div class="sf"><label>$</label><input type="text" id="mb_c_extra_d" readonly></div></div></div>
-      <div class="crow" style="margin-top:2px">
-        <div class="clbl" style="font-weight:600;color:rgba(255,255,255,0.7)">Total MB</div>
-        <div class="cfields">
-          <div class="sf"><label>Conn</label><input type="text" id="mb_total_n" readonly></div>
-          <div class="sf"><label>$</label><input type="text" id="mb_total_d" readonly></div>
-        </div>
-      </div>
-      <div class="s-ttl gm" style="margin-top:5px">GetMany</div>
-      <div class="crow"><div class="clbl">Subscription</div><div class="cfields"><div class="sf"><label>$</label><input type="number" id="gm_c_sub_usd" placeholder="0" oninput="calcCosts()"></div><div class="sf"></div></div></div><div class="crow"><div class="clbl">CL Connects</div><div class="cfields"><div class="sf"><label>Conn</label><input type="number" id="gm_c_cl_n" placeholder="0" oninput="calcCosts()"></div><div class="sf"><label>$</label><input type="text" id="gm_c_cl_d" readonly></div></div></div><div class="crow"><div class="clbl">Boosted</div><div class="cfields"><div class="sf"><label>Conn</label><input type="number" id="gm_c_boost_n" placeholder="0" oninput="calcCosts()"></div><div class="sf"><label>$</label><input type="text" id="gm_c_boost_d" readonly></div></div></div><div class="crow"><div class="clbl">Return</div><div class="cfields"><div class="sf"><label>Conn</label><input type="number" id="gm_c_ret_n" placeholder="0" oninput="calcCosts()"></div><div class="sf"><label>$</label><input type="text" id="gm_c_ret_d" readonly></div></div></div><div class="crow"><div class="clbl">Additional</div><div class="cfields"><div class="sf"><label>Conn</label><input type="number" id="gm_c_extra_n" placeholder="0" oninput="calcCosts()"></div><div class="sf"><label>$</label><input type="text" id="gm_c_extra_d" readonly></div></div></div>
-      <div class="crow" style="margin-top:2px">
-        <div class="clbl" style="font-weight:600;color:rgba(255,255,255,0.7)">Total GM</div>
-        <div class="cfields">
-          <div class="sf"><label>Conn</label><input type="text" id="gm_total_n" readonly></div>
-          <div class="sf"><label>$</label><input type="text" id="gm_total_d" readonly></div>
-        </div>
-      </div>
-      <div class="crow" style="margin-top:5px;padding-top:5px;border-top:1px solid rgba(255,255,255,0.07)">
-        <div class="clbl" style="font-weight:600;color:rgba(255,255,255,0.7)">Комісія</div>
-        <div class="cfields">
-          <div class="sf"><label>$</label><input type="number" id="commission_usd" placeholder="0" oninput="calcCosts()"></div>
-          <div class="sf"></div>
-        </div>
-      </div>
-    </div>
-    <div class="s-sec">
-      <div class="s-ttl">Завдання</div>
-      <div class="sf"><label>Заплановані</label><textarea id="t_plan" oninput="autoH(this);render()" placeholder="Введіть..."></textarea></div>
-      <div class="sf"><label>Виконані</label><textarea id="t_done" oninput="autoH(this);render()" placeholder="Введіть..."></textarea></div>
-      <div class="sf"><label>Плани на наступний тиждень</label><textarea id="t_next" oninput="autoH(this);render()" placeholder="Введіть..."></textarea></div>
-      <div class="sf"><label>Висновки</label><textarea id="t_conc" oninput="autoH(this);render()" placeholder="Введіть..."></textarea></div>
+      <div class="header-tag"><span class="i18n-en">Monarchi Portfolio</span><span class="i18n-uk" hidden>Портфоліо Mon'Archi</span></div>
     </div>
   </div>
-  <div class="sb-ftr">
-    <button class="btn btn-p" onclick="exportPDF()">&#8595; PDF</button>
-    <button class="btn btn-g" onclick="saveJSON()">&#8595; JSON</button>
-    <button class="btn btn-g" onclick="document.getElementById('jin').click()">&#8593; JSON</button>
-    <input type="file" id="jin" accept=".json" style="display:none" onchange="importJSON(this)">
+</header>
+
+<section class="home-hero">
+  <div class="wrap">
+    <h1 class="reveal">
+      <span class="i18n-en">Every campaign here is <span class="accent">audited, not adjusted.</span></span>
+      <span class="i18n-uk" hidden>Кожна кампанія тут <span class="accent">перевірена, а не підкручена.</span></span>
+    </h1>
+    <p class="lede reveal">
+      <span class="i18n-en">A working record of the accounts we've run — the numbers before we touched them, and the numbers after. Pick a niche below to see the full breakdown.</span>
+      <span class="i18n-uk" hidden>Робочий архів акаунтів, з якими ми працювали — цифри до нашого втручання і після. Оберіть нішу нижче, щоб побачити деталі.</span>
+    </p>
+    <div class="hero-stats reveal">
+      <div class="hero-stat">
+        <div class="num">$1.9M+</div>
+        <div class="lbl"><span class="i18n-en">Ad budget managed</span><span class="i18n-uk" hidden>Керованого рекламного бюджету</span></div>
+      </div>
+      <div class="hero-stat">
+        <div class="num">97+</div>
+        <div class="lbl"><span class="i18n-en">Projects delivered</span><span class="i18n-uk" hidden>Завершених проєктів</span></div>
+      </div>
+      <div class="hero-stat">
+        <div class="num">420%</div>
+        <div class="lbl"><span class="i18n-en">Avg. client ROAS</span><span class="i18n-uk" hidden>Середній ROAS клієнтів</span></div>
+      </div>
+    </div>
   </div>
-</div>
+</section>
 
-<div class="preview-area">
-  <div class="slide-nav">
-    <button class="snb" onclick="prevSlide()">&#8249;</button>
-    <div class="sdots" id="sdots"></div>
-    <button class="snb" onclick="nextSlide()">&#8250;</button>
-    <span class="slbl" id="slbl"></span>
+<section class="nav-cards-section">
+  <div class="wrap nav-cards">
+    <a class="nav-card reveal" href="about.html">
+      <div>
+        <div class="eyebrow"><span class="i18n-en">WHO WE ARE</span><span class="i18n-uk" hidden>ХТО МИ</span></div>
+        <h3><span class="i18n-en">About Mon'Archi</span><span class="i18n-uk" hidden>Про Mon'Archi</span></h3>
+        <p><span class="i18n-en">The team, the approach, and how we work with clients before the first campaign even launches.</span><span class="i18n-uk" hidden>Команда, підхід і те, як ми працюємо з клієнтами ще до запуску першої кампанії.</span></p>
+      </div>
+      <span class="nav-card-arrow">→</span>
+    </a>
+    <a class="nav-card reveal" href="pricing.html">
+      <div>
+        <div class="eyebrow"><span class="i18n-en">WORKING TOGETHER</span><span class="i18n-uk" hidden>ЯК МИ ПРАЦЮЄМО</span></div>
+        <h3><span class="i18n-en">Pricing</span><span class="i18n-uk" hidden>Ціни</span></h3>
+        <p><span class="i18n-en">How engagements are structured across Google, Meta, TikTok, SEO, and AI development.</span><span class="i18n-uk" hidden>Як влаштована співпраця по Google, Meta, TikTok, SEO та AI-розробці.</span></p>
+      </div>
+      <span class="nav-card-arrow">→</span>
+    </a>
   </div>
-  <div class="preview-wrap"><div id="sc"></div></div>
-</div>
-<script>
-document.getElementById('sd').textContent = new Date().toLocaleDateString('uk-UA',{day:'2-digit',month:'2-digit',year:'numeric'});
+</section>
 
-var currentSlide = 0;
-var charts = {};
-var SLIDE_NAMES = ['Титул','Manual Bidding','Organic Leads','GetMany','LinkedIn','Фінанси','Завдання'];
-var RATE = 0.15;
+<section class="case-grid-section">
+  <div class="wrap">
+    <h2 class="reveal"><span class="i18n-en">Our Portfolio</span><span class="i18n-uk" hidden>Наше портфоліо</span></h2>
 
-function autoH(el){ el.style.height='auto'; el.style.height=el.scrollHeight+'px'; }
-function nv(id){ var el=document.getElementById(id); return el?parseFloat(el.value)||0:0; }
-function sv(id){ var el=document.getElementById(id); return el?el.value.trim():''; }
-function pct(a,b){ return b?(a/b*100):null; }
-function fp(v){ return(v===null||isNaN(v)||!isFinite(v))?'&mdash;':v.toFixed(1)+'%'; }
-function bcls(f,p){ if(!p)return''; var r=f/p; if(r>=0.9)return'ok'; if(r>=0.6)return'warn'; return'bad'; }
-function bh(f,p){ if(!p)return''; return'<span class="kb '+bcls(f,p)+'">'+Math.round(f/p*100)+'%</span>'; }
+    <div class="filter-bar reveal">
+      <div class="filter-row" data-filter-group="niche">
+        <span class="flabel"><span class="i18n-en">Niche</span><span class="i18n-uk" hidden>Ніша</span></span>
+        <button class="filter-pill active" data-value="all"><span class="i18n-en">All</span><span class="i18n-uk" hidden>Всі</span></button>
+        <button class="filter-pill" data-value="fashion"><span class="i18n-en">Fashion</span><span class="i18n-uk" hidden>Мода</span></button>
+        <button class="filter-pill" data-value="beauty"><span class="i18n-en">Beauty</span><span class="i18n-uk" hidden>Краса</span></button>
+        <button class="filter-pill" data-value="leadgen"><span class="i18n-en">Lead Gen</span><span class="i18n-uk" hidden>Лідогенерація</span></button>
+      </div>
+      <div class="filter-row" data-filter-group="service">
+        <span class="flabel"><span class="i18n-en">Service</span><span class="i18n-uk" hidden>Послуга</span></span>
+        <button class="filter-pill active" data-value="all"><span class="i18n-en">All</span><span class="i18n-uk" hidden>Всі</span></button>
+        <button class="filter-pill" data-value="google">Google Ads</button>
+        <button class="filter-pill" data-value="meta">Meta Ads</button>
+        <button class="filter-pill" data-value="tiktok">TikTok Ads</button>
+        <button class="filter-pill" data-value="seo">SEO</button>
+      </div>
+    </div>
 
-function calcCosts(){
-  var items=[
-    {n:'mb_c_cl_n',d:'mb_c_cl_d',exp:true},{n:'mb_c_boost_n',d:'mb_c_boost_d',exp:true},
-    {n:'mb_c_badge_n',d:'mb_c_badge_d',exp:true},{n:'mb_c_profile_n',d:'mb_c_profile_d',exp:true},
-    {n:'mb_c_ret_n',d:'mb_c_ret_d',exp:false},{n:'mb_c_extra_n',d:'mb_c_extra_d',exp:true}
-  ];
-  var tn=0,td=0;
-  items.forEach(function(it){
-    var c=nv(it.n),d=c*RATE;
-    var el=document.getElementById(it.d);
-    if(el)el.value=c?(it.exp?'-':'+')+'\$'+d.toFixed(2):'';
-    if(it.exp){tn-=c;td-=d;}else{tn+=c;td+=d;}
-  });
-  document.getElementById('mb_total_n').value=(tn>=0?'+':'')+tn;
-  document.getElementById('mb_total_d').value=(td>=0?'+':'')+td.toFixed(2)+'\$';
-  var gitems=[
-    {n:'gm_c_cl_n',d:'gm_c_cl_d',exp:true},{n:'gm_c_boost_n',d:'gm_c_boost_d',exp:true},
-    {n:'gm_c_ret_n',d:'gm_c_ret_d',exp:false},{n:'gm_c_extra_n',d:'gm_c_extra_d',exp:true}
-  ];
-  var gtn=0,gtd=0;
-  gitems.forEach(function(it){
-    var c=nv(it.n),d=c*RATE;
-    var el=document.getElementById(it.d);
-    if(el)el.value=c?(it.exp?'-':'+')+'\$'+d.toFixed(2):'';
-    if(it.exp){gtn-=c;gtd-=d;}else{gtn+=c;gtd+=d;}
-  });
-  var sub=nv('gm_c_sub_usd');
-  var gm_td_final=gtd-sub;
-  document.getElementById('gm_total_n').value=(gtn>=0?'+':'')+gtn;
-  document.getElementById('gm_total_d').value=(gm_td_final>=0?'+':'')+gm_td_final.toFixed(2)+'\$';
-  render();
-}
+    <div class="case-grid" id="caseGrid">
 
-function getCosts(){
-  var mb_cl_d=nv('mb_c_cl_n')*RATE, mb_boost_d=nv('mb_c_boost_n')*RATE;
-  var mb_badge_d=nv('mb_c_badge_n')*RATE, mb_profile_d=nv('mb_c_profile_n')*RATE;
-  var mb_ret_d=nv('mb_c_ret_n')*RATE, mb_extra_d=nv('mb_c_extra_n')*RATE;
-  var mb_total=mb_ret_d-mb_cl_d-mb_boost_d-mb_badge_d-mb_profile_d-mb_extra_d;
-  var gm_cl_d=nv('gm_c_cl_n')*RATE, gm_boost_d=nv('gm_c_boost_n')*RATE;
-  var gm_ret_d=nv('gm_c_ret_n')*RATE, gm_extra_d=nv('gm_c_extra_n')*RATE;
-  var sub=nv('gm_c_sub_usd');
-  var gm_total=gm_ret_d-gm_cl_d-gm_boost_d-gm_extra_d-sub;
-  var commission=nv('commission_usd');
-  var all_total=mb_total+gm_total-commission;
-  return{mb:{cl:mb_cl_d,boost:mb_boost_d,badge:mb_badge_d,profile:mb_profile_d,ret:mb_ret_d,extra:mb_extra_d,total:mb_total},
-    gm:{cl:gm_cl_d,boost:gm_boost_d,ret:gm_ret_d,extra:gm_extra_d,sub:sub,total:gm_total},
-    commission:commission, all_total:all_total};
-}
+      <a class="case-card reveal" href="case-byme.html" data-niche="fashion" data-service="google meta">
+        <div class="case-thumb">
+          <img src="assets/byme/cover_forme.jpg" alt="byMe FORMÉ collection — case study cover">
+          <div class="result-seal">ROAS 9.31</div>
+        </div>
+        <div class="case-body">
+          <div class="case-niche"><span class="i18n-en">Fashion · Ecommerce · Ukraine</span><span class="i18n-uk" hidden>Мода · Ecommerce · Україна</span></div>
+          <h3 class="case-title">byMe</h3>
+          <p class="case-desc">
+            <span class="i18n-en">Revenue up 48% with no extra budget — a Google + Meta account rebuilt from a broken attribution setup into the brand's highest ROAS on record.</span>
+            <span class="i18n-uk" hidden>Дохід +48% без додаткового бюджету — акаунт Google + Meta, перебудований зі зламаної атрибуції до найкращого ROAS бренду за всю історію.</span>
+          </p>
+          <div class="case-tags">
+            <span class="tag google">Google Ads</span>
+            <span class="tag meta">Meta Ads</span>
+          </div>
+        </div>
+      </a>
 
-function makeChart(id,cfg){
-  setTimeout(function(){
-    var ctx=document.getElementById(id); if(!ctx)return;
-    if(charts[id])charts[id].destroy();
-    charts[id]=new Chart(ctx,cfg);
-  },60);
-}
+      <a class="case-card reveal" href="case-mola.html" data-niche="beauty" data-service="google meta">
+        <div class="case-thumb">
+          <img src="assets/mola/cover.jpg" alt="Mola and Sabel product gift box — case study cover">
+          <div class="result-seal">ROAS 5.55</div>
+        </div>
+        <div class="case-body">
+          <div class="case-niche"><span class="i18n-en">Beauty · Ecommerce · Ukraine</span><span class="i18n-uk" hidden>Краса · Ecommerce · Україна</span></div>
+          <h3 class="case-title">Mola</h3>
+          <p class="case-desc"><span class="i18n-en">New-audience launch that added 430+ conversions and pushed ROAS to 5.55, peaking at 12.55.</span><span class="i18n-uk" hidden>Запуск на нову аудиторію додав 430+ конверсій і підняв ROAS до 5.55, з піком 12.55.</span></p>
+          <div class="case-tags">
+            <span class="tag google">Google Ads</span>
+            <span class="tag meta">Meta Ads</span>
+          </div>
+        </div>
+      </a>
 
-function copts(){
-  return{responsive:true,maintainAspectRatio:false,
-    plugins:{legend:{labels:{color:'rgba(255,255,255,0.45)',font:{size:10}}}},
-    scales:{x:{ticks:{color:'rgba(255,255,255,0.4)',font:{size:9}},grid:{color:'rgba(255,255,255,0.04)'}},
-            y:{ticks:{color:'rgba(255,255,255,0.4)',font:{size:9}},grid:{color:'rgba(255,255,255,0.04)'}}}};
-}
+      <a class="case-card reveal" href="case-rise.html" data-niche="leadgen" data-service="meta">
+        <div class="case-thumb">
+          <img src="assets/rise/cover.jpg" alt="RISE business club case study cover">
+          <div class="result-seal">CPL $3.5</div>
+        </div>
+        <div class="case-body">
+          <div class="case-niche"><span class="i18n-en">Lead Gen · Business Club</span><span class="i18n-uk" hidden>Лідогенерація · Бізнес-клуб</span></div>
+          <h3 class="case-title">Rise</h3>
+          <p class="case-desc"><span class="i18n-en">2,011 qualified leads for a business community, holding CPL at $3.5.</span><span class="i18n-uk" hidden>2 011 якісних лідів для бізнес-спільноти при CPL $3.5.</span></p>
+          <div class="case-tags">
+            <span class="tag meta">Meta Ads</span>
+          </div>
+        </div>
+      </a>
 
-function sLogo(){ return '<div class="slogo"><img src="'+document.querySelector('.sb-hdr img').src+'" alt=""><span>Mon&#39;Archi</span></div>'; }
-function sw(cls,inner){ return '<div class="slide '+cls+'"><div class="sc-dec"></div><div class="scb-dec"></div>'+sLogo()+'<div class="si">'+inner+'</div></div>'; }
-function kpi(lbl,val,sub,badge,big){ return'<div class="kpi'+(big?' big':'')+'"><div class="kl">'+lbl+'</div><div class="kv">'+val+'</div>'+(badge||'')+(sub?'<div class="ks">'+sub+'</div>':'')+'</div>'; }
-function fc(lbl,val,cls){ return'<div class="fc'+(cls?' '+cls:'')+'"><div class="fl">'+lbl+'</div><div class="fv">'+val+'</div></div>'; }
+    </div>
 
-function buildCover(){
-  var month=sv('sel-month')||'Місяць', week=sv('sel-week'), mgr=sv('manager');
-  var C=getCosts();
-  var mb={cl:nv('mb_cl'),a:nv('mb_a'),c:nv('mb_c'),ql:nv('mb_ql'),co:nv('mb_co'),inc:nv('mb_income')};
-  var gm={cl:nv('gm_cl'),a:nv('gm_a'),c:nv('gm_c'),ql:nv('gm_ql'),co:nv('gm_co'),inc:nv('gm_income')};
-  var ol_inc=nv('ol_income'), li_inc=nv('li_income');
-  var total_inc=mb.inc+gm.inc+ol_inc+li_inc;
-  var profit=total_inc+C.all_total;
-  var total_cl=mb.cl+gm.cl;
-  var ol_src=nv('ol_inv')+nv('ol_dm')+nv('ol_pc')+nv('ol_con');
-  var total_ans=mb.a+ol_src+gm.a+nv('li_answers');
-  var conv=total_cl?(total_ans/total_cl*100):null;
-  var inner='<div class="cov-mo">// weekly report &middot; '+month+(week?' &middot; '+week:'')+(mgr?' &middot; '+mgr:'')+'</div>'
-    +'<div class="cov-ti">Weekly<br><span>Report</span></div>'
-    +'<div class="cov-d">Upwork + LinkedIn</div>'
-    +'<div style="display:flex;gap:10px;margin-bottom:14px;">'
-    +fc('Прибуток',(profit>=0?'+':'')+profit.toFixed(0),'pr')
-    +fc('Total Income','$'+total_inc.toFixed(0),'hl')
-    +fc('Contracts',mb.co+gm.co+nv('ol_inv_co')+nv('ol_dm_co')+nv('ol_pc_co')+nv('ol_con_co')+nv('li_contracts'),'')
-    +'</div>'
-    +'<div class="kg kg4">'
-    +kpi('Cover Letters',total_cl,'','')
-    +kpi('Total Answers',total_ans,'','')
-    +kpi('Конверсія CL→Ans',fp(conv),'','')
-    +kpi('Total Витрати','-$'+Math.abs(C.all_total).toFixed(0),'','')
-    +'</div>';
-  return sw('sd',inner);
-}
+    <div class="no-results" id="noResults"><span class="i18n-en">No cases match this filter yet — check back soon.</span><span class="i18n-uk" hidden>Під цей фільтр кейсів ще немає — заходьте пізніше.</span></div>
+  </div>
+</section>
 
-function buildMB(){
-  var mb={cl:nv('mb_cl'),v:nv('mb_v'),a:nv('mb_a'),c:nv('mb_c'),ql:nv('mb_ql'),co:nv('mb_co'),inc:nv('mb_income'),bp:nv('mb_bp'),ba:nv('mb_ba')};
-  var pp={cl:nv('pp_mb_cl'),a:nv('pp_mb_a'),c:nv('pp_mb_c'),ql:nv('pp_mb_ql'),co:nv('pp_mb_co')};
-  var C=getCosts();
-  var cpl=mb.a?(C.mb.cl+C.mb.boost)/mb.a:null;
-  var inner='<div class="stag">// 01 &mdash; manual bidding</div>'
-    +'<div class="stitle">Manual Bidding</div>'
-    +'<div class="kg kg6" style="margin-bottom:8px;">'
-    +kpi('Cover Letters',mb.cl,'',bh(mb.cl,pp.cl))
-    +kpi('Viewed',mb.v,fp(pct(mb.v,mb.cl))+' з CL','')
-    +kpi('Answers',mb.a,'',bh(mb.a,pp.a))
-    +kpi('Calls',mb.c,fp(pct(mb.c,mb.a))+' з Ans','',false)
-    +kpi('Qual.Leads',mb.ql,fp(pct(mb.ql,mb.c))+' з Calls','',false)
-    +kpi('Contracts',mb.co,fp(pct(mb.co,mb.ql))+' з QL','',false)
-    +'</div>'
-    +'<div class="kg kg4">'
-    +kpi('Boosted Prop',mb.bp,'','')
-    +kpi('Boosted Ans',mb.ba,fp(pct(mb.ba,mb.bp))+' з BP','')
-    +kpi('CPL',cpl?'$'+cpl.toFixed(2):'&mdash;','(CL+Boost)/Ans','')
-    +kpi('Income','$'+mb.inc.toFixed(0),'Витрати: $'+Math.abs(C.mb.total).toFixed(0),'',true)
-    +'</div>';
-  return sw('sp',inner);
-}
+<footer class="site-footer">
+  <div class="wrap" style="display:flex; justify-content:space-between; width:100%; flex-wrap:wrap; gap:10px;">
+    <span><span class="i18n-en">© MON'ARCHI — PERFORMANCE MARKETING AGENCY</span><span class="i18n-uk" hidden>© MON'ARCHI — PERFORMANCE MARKETING АГЕНЦІЯ</span></span>
+    <span>GOOGLE ADS / META ADS / TIKTOK ADS / SEO</span>
+  </div>
+</footer>
 
-function buildOL(){
-  var srcs=[
-    {id:'inv',lbl:'Invites'},{id:'dm',lbl:'Direct Msg'},{id:'pc',lbl:'Proj.Catalog'},{id:'con',lbl:'Consultation'}
-  ];
-  var ol_c=0,ol_ql=0,ol_co=0,ol_src=0;
-  srcs.forEach(function(s){ ol_src+=nv('ol_'+s.id); ol_c+=nv('ol_'+s.id+'_c'); ol_ql+=nv('ol_'+s.id+'_ql'); ol_co+=nv('ol_'+s.id+'_co'); });
-  var inner='<div class="stag">// 02 &mdash; organic leads</div>'
-    +'<div class="stitle">Organic Leads</div>'
-    +'<div class="kg kg4" style="margin-bottom:8px;">';
-  srcs.forEach(function(s){
-    var src=nv('ol_'+s.id),c=nv('ol_'+s.id+'_c'),ql=nv('ol_'+s.id+'_ql'),co=nv('ol_'+s.id+'_co');
-    inner+='<div class="kpi"><div class="kl">'+s.lbl+'</div><div class="kv">'+src+'</div>'
-      +'<div class="ks">Calls: '+c+' ('+fp(pct(c,src))+')</div>'
-      +'<div class="ks">QL: '+ql+' &middot; Co: '+co+'</div></div>';
-  });
-  inner+='</div>'
-    +'<div class="kg kg4">'
-    +kpi('Total Sources',ol_src,'','')
-    +kpi('Total Calls',ol_c,fp(pct(ol_c,ol_src))+' конверсія','')
-    +kpi('Total QL',ol_ql,fp(pct(ol_ql,ol_c))+' з Calls','')
-    +kpi('Contracts + Income',ol_co+' &middot; $'+nv('ol_income').toFixed(0),fp(pct(ol_co,ol_ql))+' з QL','',true)
-    +'</div>';
-  return sw('sa',inner);
-}
-
-function buildGM(){
-  var gm={cl:nv('gm_cl'),v:nv('gm_v'),a:nv('gm_a'),c:nv('gm_c'),ql:nv('gm_ql'),co:nv('gm_co'),inc:nv('gm_income'),bp:nv('gm_bp'),ba:nv('gm_ba')};
-  var pp={cl:nv('pp_gm_cl'),a:nv('pp_gm_a'),c:nv('pp_gm_c'),ql:nv('pp_gm_ql'),co:nv('pp_gm_co')};
-  var C=getCosts();
-  var cpl=gm.a?(C.gm.cl+C.gm.boost)/gm.a:null;
-  var inner='<div class="stag">// 03 &mdash; getmany</div>'
-    +'<div class="stitle">GetMany</div>'
-    +'<div class="kg kg5" style="margin-bottom:8px;">'
-    +kpi('Cover Letters',gm.cl,'',bh(gm.cl,pp.cl))
-    +kpi('Viewed',gm.v,fp(pct(gm.v,gm.cl))+' з CL','')
-    +kpi('Answers',gm.a,'',bh(gm.a,pp.a))
-    +kpi('Calls',gm.c,fp(pct(gm.c,gm.a))+' з Ans','')
-    +kpi('Qual.Leads',gm.ql,fp(pct(gm.ql,gm.c))+' з Calls','')
-    +'</div>'
-    +'<div class="kg kg4">'
-    +kpi('Contracts',gm.co,fp(pct(gm.co,gm.ql))+' з QL','')
-    +kpi('Boosted Prop',gm.bp,'','')
-    +kpi('CPL',cpl?'$'+cpl.toFixed(2):'&mdash;','','')
-    +kpi('Income','$'+gm.inc.toFixed(0),'Витрати: $'+Math.abs(C.gm.total).toFixed(0),'',true)
-    +'</div>';
-  return sw('sd',inner);
-}
-
-function buildLinkedIn(){
-  var li={leads:nv('li_leads'),ans:nv('li_answers'),calls:nv('li_calls'),co:nv('li_contracts'),inc:nv('li_income')};
-  var inner='<div class="stag">// 04 &mdash; linkedin</div>'
-    +'<div class="stitle" style="display:flex;align-items:center;gap:10px;">LinkedIn'
-    +'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" style="opacity:0.7"><rect width="24" height="24" rx="4" fill="#0A66C2"/><path d="M6.5 9.5h2V17h-2V9.5zm1-3.5a1 1 0 110 2 1 1 0 010-2zm3.5 3.5h1.9v1.05c.35-.63 1.1-1.2 2.1-1.2 2.15 0 2.5 1.4 2.5 3.2V17h-2v-3.6c0-.85-.02-1.95-1.2-1.95-1.2 0-1.3.93-1.3 1.9V17H11V9.5z" fill="white"/></svg>'
-    +'</div>'
-    +'<div class="kg kg4" style="flex:1;align-content:center;">'
-    +kpi('Leads',li.leads,'','',true)
-    +kpi('Answers',li.ans,fp(pct(li.ans,li.leads))+' з Leads','')
-    +kpi('Calls',li.calls,fp(pct(li.calls,li.ans))+' з Answers','')
-    +kpi('Contracts',li.co,fp(pct(li.co,li.calls))+' з Calls','',true)
-    +'</div>'
-    +(li.inc?'<div class="frow" style="margin-top:10px;">'+fc('Income','$'+li.inc.toFixed(0),'pr')+'</div>':'');
-  return sw('sa',inner);
-}
-
-function buildFinance(){
-  var C=getCosts();
-  var mb_inc=nv('mb_income'),ol_inc=nv('ol_income'),gm_inc=nv('gm_income'),li_inc=nv('li_income');
-  var total_inc=mb_inc+ol_inc+gm_inc+li_inc;
-  var profit=total_inc+C.all_total;
-  var inner='<div class="stag">// 05 &mdash; фінанси</div>'
-    +'<div class="stitle">Фінанси</div>'
-    +'<div class="frow">'
-    +fc('Total Income','$'+total_inc.toFixed(0),'hl')
-    +fc('MB Income','$'+mb_inc.toFixed(0),'')
-    +fc('OL Income','$'+ol_inc.toFixed(0),'')
-    +fc('GM Income','$'+gm_inc.toFixed(0),'')
-    +fc('LI Income','$'+li_inc.toFixed(0),'')
-    +'</div>'
-    +'<div class="frow">'
-    +fc('Total Витрати MB','-$'+Math.abs(C.mb.total).toFixed(0),'')
-    +fc('Total Витрати GM','-$'+Math.abs(C.gm.total).toFixed(0),'')
-    +(C.commission?fc('Комісія','-$'+C.commission.toFixed(0),''):'')
-    +fc('Total Витрати','-$'+Math.abs(C.all_total).toFixed(0),'hl')
-    +fc('Прибуток',(profit>=0?'+':'')+profit.toFixed(0),'pr')
-    +'</div>';
-  return sw('sp',inner);
-}
-
-function buildTasksSlides(){
-  var fields=[
-    {label:'Заплановані завдання',val:sv('t_plan')},
-    {label:'Виконані завдання',val:sv('t_done')},
-    {label:'Плани на наступний тиждень',val:sv('t_next')},
-    {label:'Висновки',val:sv('t_conc')},
-  ].filter(function(f){return f.val&&f.val.trim();});
-  if(!fields.length) return [sw('sd','<div class="stag">// завдання</div><div class="stitle">Завдання</div><div class="tb"><div class="tl">Завдання</div><div class="tt">&mdash;</div></div>')];
-  var LINES=16, CW=77, LH=19.2;
-  function nLines(t){var n=0;t.split('\n').forEach(function(l){n+=Math.max(1,Math.ceil(l.length/CW));});return n;}
-  function split(text){
-    var chunks=[],lines=text.split('\n'),cur=[],used=0;
-    lines.forEach(function(l){
-      var need=Math.max(1,Math.ceil(l.length/CW));
-      if(used+need>LINES&&cur.length>0){chunks.push(cur.join('\n'));cur=[];used=0;}
-      cur.push(l);used+=need;
-    });
-    if(cur.length)chunks.push(cur.join('\n'));
-    return chunks;
-  }
-  var slides=[];
-  fields.forEach(function(f,idx){
-    var chunks=split(f.val.trim());
-    chunks.forEach(function(chunk,ci){
-      var lbl=f.label+(chunks.length>1?' ('+(ci+1)+'/'+chunks.length+')':'');
-      var inner='<div class="stag" style="margin-bottom:2px;">// завдання &middot; поле '+(idx+1)+' з '+fields.length+'</div>'
-        +'<div class="stitle" style="font-size:1.1rem;margin-bottom:8px;">Завдання</div>'
-        +'<div class="tb" style="padding:8px 12px;">'
-        +'<div class="tl" style="margin-bottom:5px;">'+lbl+'</div>'
-        +'<div class="tt" style="font-size:0.72rem;line-height:1.58;">'+chunk.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\n/g,'<br>')+'</div>'
-        +'</div>';
-      slides.push(sw('sd',inner));
-    });
-  });
-  return slides;
-}
-
-var allSlides=[];
-
-function render(){
-  allSlides=[buildCover(),buildMB(),buildOL(),buildGM(),buildLinkedIn(),buildFinance()];
-  buildTasksSlides().forEach(function(s){allSlides.push(s);});
-  document.getElementById('sdots').innerHTML=allSlides.map(function(_,i){
-    return'<div class="sdot'+(i===currentSlide?' active':'')+'" onclick="goSlide('+i+')"></div>';
-  }).join('');
-  document.getElementById('slbl').textContent=(SLIDE_NAMES[Math.min(currentSlide,SLIDE_NAMES.length-1)]||'Завдання')+' ('+(currentSlide+1)+'/'+allSlides.length+')';
-  document.getElementById('sc').innerHTML=allSlides[currentSlide];
-}
-
-function goSlide(n){currentSlide=n;render();}
-function nextSlide(){if(currentSlide<allSlides.length-1){currentSlide++;render();}}
-function prevSlide(){if(currentSlide>0){currentSlide--;render();}}
-
-function exportPDF(){
-  var slides=[buildCover(),buildMB(),buildOL(),buildGM(),buildLinkedIn(),buildFinance()];
-  buildTasksSlides().forEach(function(s){slides.push(s);});
-  document.getElementById('sc').innerHTML=slides.join('');
-  setTimeout(function(){window.print();setTimeout(function(){render();},800);},500);
-}
-
-function saveJSON(){
-  var ids=['sel-month','sel-week','manager',
-    'pp_mb_cl','pp_mb_a','pp_mb_c','pp_mb_ql','pp_mb_co',
-    'pp_gm_cl','pp_gm_a','pp_gm_c','pp_gm_ql','pp_gm_co',
-    'mb_cl','mb_v','mb_a','mb_c','mb_ql','mb_co','mb_income','mb_bp','mb_ba',
-    'ol_inv','ol_inv_c','ol_inv_ql','ol_inv_co','ol_dm','ol_dm_c','ol_dm_ql','ol_dm_co',
-    'ol_pc','ol_pc_c','ol_pc_ql','ol_pc_co','ol_con','ol_con_c','ol_con_ql','ol_con_co','ol_income',
-    'gm_cl','gm_v','gm_a','gm_c','gm_ql','gm_co','gm_income','gm_bp','gm_ba',
-    'li_leads','li_answers','li_calls','li_contracts','li_income',
-    'mb_c_cl_n','mb_c_boost_n','mb_c_badge_n','mb_c_profile_n','mb_c_ret_n','mb_c_extra_n',
-    'gm_c_sub_usd','gm_c_cl_n','gm_c_boost_n','gm_c_ret_n','gm_c_extra_n','commission_usd',
-    't_plan','t_done','t_next','t_conc'];
-  var d={_version:1,_type:'upwork_weekly_report'};
-  ids.forEach(function(id){var el=document.getElementById(id);if(el)d[id]=el.value||'';});
-  var m=(sv('sel-month')||'month').toLowerCase();
-  var w=(sv('sel-week')||'').replace(/\s+/g,'_');
-  var blob=new Blob([JSON.stringify(d,null,2)],{type:'application/json'});
-  var a=document.createElement('a');a.href=URL.createObjectURL(blob);
-  a.download='weekly_'+m+(w?'_'+w:'')+'.json';a.click();URL.revokeObjectURL(a.href);
-}
-
-function importJSON(input){
-  var file=input.files[0];if(!file)return;
-  var reader=new FileReader();
-  reader.onload=function(e){
-    try{
-      var d=JSON.parse(e.target.result);
-      if(d._type!=='upwork_weekly_report'){alert('Неправильний формат');return;}
-      Object.keys(d).forEach(function(k){
-        if(k.startsWith('_'))return;
-        var el=document.getElementById(k);if(el)el.value=d[k]||'';
-      });
-      calcCosts();render();
-    }catch(err){alert('Помилка: '+err.message);}
-    input.value='';
-  };
-  reader.readAsText(file);
-}
-
-document.addEventListener('keydown',function(e){
-  if(e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA'||e.target.tagName==='SELECT')return;
-  if(e.key==='ArrowRight')nextSlide();if(e.key==='ArrowLeft')prevSlide();
-});
-
-render();
-</script>
+<script src="script.js"></script>
 </body>
 </html>
