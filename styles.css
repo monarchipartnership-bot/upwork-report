@@ -231,13 +231,24 @@ h1, h2, h3 {
   gap: 24px;
 }
 @media (max-width: 760px) { .standalone-grid { grid-template-columns: 1fr; } }
+.standalone-grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
+@media (max-width: 980px) { .standalone-grid.cols-3 { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 640px) { .standalone-grid.cols-3 { grid-template-columns: 1fr; } }
 .standalone-card {
   background: var(--paper);
   border: 1px solid var(--line);
   border-radius: 16px;
   padding: 30px 28px;
 }
-.standalone-card .price-box { margin-top: 16px; display: inline-block; }
+.standalone-card .price-box {
+  margin-top: 16px;
+  display: inline-block;
+  background: var(--magenta);
+  border-radius: 12px;
+  padding: 18px 20px;
+}
+.standalone-card .price-box .amount { font-family: var(--font-body); font-weight: 700; font-size: 1.5rem; color: var(--gold-soft); }
+.standalone-card .price-box .per { font-family: var(--font-body); font-size: 0.82rem; color: #fff; margin-top: 3px; }
 .standalone-card p.note { margin-top: 16px; font-size: 0.88rem; color: var(--ink-dim); }
 .standalone-card p.note b { color: var(--ink); font-weight: 600; }
 
@@ -751,6 +762,74 @@ h1, h2, h3 {
   aspect-ratio: 4 / 3;
 }
 .hero-split-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* ---- placeholder cover (used until final creative assets are supplied) ---- */
+.cover-placeholder {
+  width: 100%;
+  height: 100%;
+  min-height: 220px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: linear-gradient(135deg, var(--magenta) 0%, var(--magenta-deep) 100%);
+  text-align: center;
+  padding: 24px;
+}
+.cover-placeholder .cp-mark {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.6rem;
+  color: #fff;
+  letter-spacing: 0.01em;
+}
+.cover-placeholder .cp-note {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--gold-soft);
+}
+.case-thumb .cover-placeholder { min-height: 0; }
+
+/* ---- SEO case: numbers chart ---- */
+.numbers-chart-wrap {
+  margin-top: 40px;
+  background: var(--paper-soft);
+  border: 1px solid var(--paper-line);
+  border-radius: 16px;
+  padding: 28px 24px 20px;
+}
+.numbers-chart-legend {
+  display: flex;
+  gap: 24px;
+  justify-content: center;
+  margin-bottom: 12px;
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  color: var(--ink-dim);
+}
+.numbers-chart-legend span { display: inline-flex; align-items: center; gap: 8px; }
+.numbers-chart-legend i { width: 14px; height: 3px; border-radius: 2px; display: inline-block; }
+.numbers-chart-caption {
+  text-align: center;
+  margin-top: 14px;
+  font-size: 0.8rem;
+  color: var(--ink-faint);
+  font-family: var(--font-mono);
+}
+.screenshot-frame {
+  margin-top: 40px;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--paper-line);
+  box-shadow: 0 24px 48px -28px rgba(28,7,34,0.25);
+  max-width: 760px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.screenshot-frame img { width: 100%; display: block; }
 
 .hero-metrics {
   display: grid;
